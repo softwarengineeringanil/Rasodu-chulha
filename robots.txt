@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace with the real production domain before deploying
-Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+Sitemap: https://softwarengineeringanil.github.io/Rasodu-chulha/sitemap.xml

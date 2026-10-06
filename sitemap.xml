@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: replace YOUR-DOMAIN.example with the real production domain before deploying -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://YOUR-DOMAIN.example/</loc>
+    <loc>https://softwarengineeringanil.github.io/Rasodu-chulha/</loc>
+  </url>
+  <url>
+    <loc>https://softwarengineeringanil.github.io/Rasodu-chulha/privacy.html</loc>
   </url>
 </urlset>

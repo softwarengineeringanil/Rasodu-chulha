@@ -1,11 +1,15 @@
 # Deploy checklist
 
-## 1. Domain (required)
-    python3 set-domain.py https://your-real-domain.in
-Fills `SITE_URL`, canonical, `og:url`, `og:image`, `twitter:image`, robots.txt and sitemap.xml.
+## 1. Domain - done
+The site URL (`https://softwarengineeringanil.github.io/Rasodu-chulha`) is already set in `SITE_URL`, canonical, `og:url`, `og:image`, `twitter:image`, robots.txt and sitemap.xml.
+If you move to a custom domain, run `python3 set-domain.py https://your-real-domain.in` after replacing the old URL in those files.
 
-## 2. Social preview image (required)
-Add `assets/og-image.jpg` at 1200x630. The photos supplied so far are 360x485 with text baked in, so none suit this.
+## 2. Social preview image - done (placeholder)
+`assets/og-image.jpg` (1200x630) is a plain brand card. Replace it with a proper photo-based image when you have one.
+
+## 2b. Opening offer
+Text and end date live in `MENU_DATA.offer` in `index.html` (`endsOn` is the last day, IST). Items with an `offerPrice` switch to `regularPrice` automatically from the next day, and every offer banner hides.
+For a new offer: change `endsOn` and the offer text, and set each discounted item's `offerPrice`.
 
 ## 3. Photos (recommended)
 Replace the files in `assets/` with larger originals (about 1200 px wide or more). The current ones look soft on big or high-density screens.

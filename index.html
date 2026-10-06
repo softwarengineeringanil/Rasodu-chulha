@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,20 +14,31 @@
 <meta property="og:site_name" content="Rasodu Chulha">
 <meta property="og:url" content="https://softwarengineeringanil.github.io/Rasodu-chulha/">
 <meta property="og:image" content="https://softwarengineeringanil.github.io/Rasodu-chulha/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rasodu Chulha — Ghar Jaisa Swad, Dil Se Bana">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rasodu Chulha | Homemade Rajasthani &amp; Indian Food">
 <meta name="twitter:description" content="Ghar Jaisa Swad, Dil Se Bana — Dal Baati, parathas, Maggi, Indo-Chinese and homestyle sabzi.">
 <meta name="twitter:image" content="https://softwarengineeringanil.github.io/Rasodu-chulha/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Rasodu Chulha — Ghar Jaisa Swad, Dil Se Bana">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#F8F2E7">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23F8F2E7'/%3E%3Cpath d='M20 6c2 6-3 8-3 13a5 5 0 0010 0c0-3-1-4-1-6 3 2 5 6 5 10a11 11 0 11-22 0c0-8 7-11 11-17z' fill='%23C4602F'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23F8F2E7'/%3E%3Cpath d='M20 6c2 6-3 8-3 13a5 5 0 0010 0c0-3-1-4-1-6 3 2 5 6 5 10a11 11 0 11-22 0c0-8 7-11 11-17z' fill='%23C4602F'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Restaurant",
  "name": "Rasodu Chulha",
  "telephone": "+916355538898",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Bengaluru",
+  "addressRegion": "Karnataka",
+  "addressCountry": "IN"
+ },
  "servesCuisine": [
   "Rajasthani",
   "Indian",
@@ -382,6 +393,32 @@
    },
    {
     "@type": "MenuSection",
+    "name": "TRY BEFORE YOU SUBSCRIBE",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Roti Meal — One Day Trial",
+      "description": "A one-day trial of our homestyle Roti Meal. Perfect for trying our daily meal before subscribing to the monthly plan.",
+      "offers": {
+       "@type": "Offer",
+       "price": "160",
+       "priceCurrency": "INR"
+      }
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Complete Ghar Ka Khana — One Day Trial",
+      "description": "A one-day trial of our Complete Ghar Ka Khana meal. Try our homemade-style meal before choosing the monthly plan.",
+      "offers": {
+       "@type": "Offer",
+       "price": "180",
+       "priceCurrency": "INR"
+      }
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
     "name": "Monthly Meal Plans",
     "description": "26 Meals • Fresh Homemade Food",
     "hasMenuItem": [
@@ -440,7 +477,7 @@
 :root{
   --cream:#F8F2E7; --cream2:#F1E8D8; --brown:#3B2415; --brown-dk:#241408;
   --terracotta:#C4602F; --terracotta-dk:#A34D22; --saffron:#D9962F; --sage:#66754A;
-  --card:#FFFDF8; --line:rgba(59,36,21,0.12);
+  --btn:#BB5A2C; --card:#FFFDF8; --line:rgba(59,36,21,0.12);
   color-scheme: light;
 }
 *{box-sizing:border-box}
@@ -452,13 +489,13 @@ img,svg{max-width:100%}
 a{color:inherit; text-decoration:none;}
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 30px; border-radius:999px; font-weight:600; font-size:15px; letter-spacing:.2px; cursor:pointer; border:1px solid transparent; transition:transform .15s ease, box-shadow .2s ease;}
 .btn:active{transform:scale(.97);}
-.btn-primary{background:var(--terracotta); color:#fff; box-shadow:0 8px 20px -8px rgba(196,96,47,.6);}
+.btn-primary{background:var(--btn); color:#fff; box-shadow:0 8px 20px -8px rgba(196,96,47,.6);}
 .btn-primary:hover{background:var(--terracotta-dk);}
 .btn-outline{border-color:var(--brown); color:var(--brown);}
 .btn-outline:hover{background:var(--brown); color:#fff;}
 .btn-light{background:#fff; color:var(--brown);}
 section{padding:88px 0;}
-.eyebrow{font-size:13px; font-weight:600; color:var(--terracotta); letter-spacing:.3px;}
+.eyebrow{font-size:13px; font-weight:600; color:var(--terracotta-dk); letter-spacing:.3px;}
 .card{background:var(--card); border:1px solid var(--line); border-radius:20px;}
 .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
 .reveal.in{opacity:1; transform:none;}
@@ -467,15 +504,13 @@ section{padding:88px 0;}
   *{scroll-behavior:auto !important; animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
 }
 
-.icon{width:30px; height:30px; stroke:var(--terracotta); fill:none; stroke-width:1.5;}
 .chulha-pattern{background-image:radial-gradient(var(--line) 1px, transparent 1px); background-size:16px 16px;}
-.gallery-tile{aspect-ratio:1/1; border-radius:16px; position:relative; overflow:hidden;}
 
 
 #orderModal{position:fixed; inset:0; background:rgba(36,20,8,.55); display:none; align-items:flex-end; justify-content:center; z-index:100; padding:0;}
 #orderModal.open{display:flex;}
 @media(min-width:640px){#orderModal{align-items:center; padding:24px;}}
-.modal-panel{background:var(--cream); width:100%; max-width:480px; border-radius:24px 24px 0 0; padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px)); max-height:92vh; overflow-y:auto;}
+.modal-panel{background:var(--cream); width:100%; max-width:480px; border-radius:24px 24px 0 0; padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px)); max-height:92vh; max-height:92dvh; overflow-y:auto;}
 @media(min-width:640px){.modal-panel{border-radius:24px;}}
 .field{margin-bottom:14px;}
 .field label{display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:var(--brown);}
@@ -495,7 +530,7 @@ section{padding:88px 0;}
 .wa-fab{position:fixed; right:18px; bottom:86px; z-index:59; width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px -8px rgba(0,0,0,.4);}
 @media(min-width:900px){.wa-fab{bottom:26px;}}
 
-nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:rgba(248,242,231,.92); border-bottom:1px solid var(--line);}
+nav{position:sticky; top:0; z-index:70; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); background:rgba(248,242,231,.92); border-bottom:1px solid var(--line);}
 .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 24px;}
 .nav-links{display:none; gap:20px; font-size:14px; font-weight:500;}
 .nav-actions{display:flex; align-items:center; gap:10px;}
@@ -511,12 +546,7 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
 .hero-top{grid-area:top;} .hero-image{grid-area:image;} .hero-info{grid-area:info;}
 
 
-.price-big{margin:14px 0 20px;}
-.price-big .amt{font-size:52px; font-weight:600; font-family:'Fraunces',serif;}
-.price-big .unit{display:block; color:#6f5645; font-size:13px; letter-spacing:.3px;}
 .qty-row{display:flex; align-items:center; justify-content:center; gap:16px; margin:20px 0;}
-.included-list{list-style:none; padding:0; margin:0 0 6px; text-align:left; display:inline-block;}
-.included-list li{padding:6px 0; font-size:14.5px;}
 
 .foodtile{position:relative; overflow:hidden; box-shadow:inset 0 6px 18px rgba(0,0,0,.28), inset 0 -5px 12px rgba(255,255,255,.22), 0 14px 28px -14px rgba(59,36,21,.5);}
 .foodtile::after{content:''; position:absolute; inset:0; background:radial-gradient(circle at 30% 22%, rgba(255,255,255,.4), transparent 55%);}
@@ -540,7 +570,7 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
 .offer-note{text-align:center; font-size:13px; color:#6f5645; margin:10px 0 0;}
 .offer-badge{display:inline-flex; flex-direction:column; gap:2px; padding:12px 18px; border-radius:16px; background:#FBF0DD; border:1px solid var(--saffron); margin:0 0 22px;}
 .offer-badge b{font-size:15px;} .offer-badge span{font-size:13px; color:#5c4636;}
-.menu-tabs{position:sticky; top:var(--nav-h); z-index:50; display:flex; gap:10px; overflow-x:auto; padding:12px 0; margin-top:22px; background:var(--cream); scrollbar-width:none; scroll-snap-type:x proximity;}
+.menu-tabs{-webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:0; position:sticky; top:var(--nav-h); z-index:50; display:flex; gap:10px; overflow-x:auto; padding:12px 0; margin-top:22px; background:var(--cream); scrollbar-width:none; scroll-snap-type:x proximity;}
 .menu-tabs::-webkit-scrollbar{display:none;}
 .menu-tab{flex:0 0 auto; display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:14px; font-weight:600; white-space:nowrap; scroll-snap-align:start;}
 .menu-tab:hover{border-color:var(--terracotta); color:var(--terracotta-dk);}
@@ -551,7 +581,7 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
 @media(min-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr);}}
 @media(min-width:1020px){.menu-grid{grid-template-columns:repeat(3,1fr);}}
 .menu-item{padding:20px; display:flex; flex-direction:column; gap:6px;}
-.menu-item h4{font-size:19px; font-weight:600; margin:0; line-height:1.25;}
+.menu-item h3,.menu-item h4{font-size:19px; font-weight:600; margin:0; line-height:1.25;}
 .menu-item .desc{margin:0 0 10px; font-size:14.5px; line-height:1.55; color:#5c4636;}
 .item-foot{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
 .price-row{display:flex; align-items:baseline; gap:10px;}
@@ -584,11 +614,11 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
 .plan-price small{font-family:'Inter',sans-serif; font-size:15px; font-weight:500;}
 .plan-opts{margin:6px 0 0; padding:0; list-style:none; text-align:left;}
 .plan-opts li{display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid var(--line); font-weight:500;} .plan-opts b{font-family:'Fraunces',serif; font-size:20px; color:var(--terracotta-dk);}
-.plan-label{font-size:13px; font-weight:600; color:var(--terracotta); margin:10px 0 0; text-align:left;}
-.cart-backdrop{position:fixed; inset:0; background:rgba(36,20,8,.55); z-index:105; opacity:0; visibility:hidden; transition:opacity .25s;}
-.cart-backdrop.open{opacity:1; visibility:visible;}
-.cart-drawer{position:fixed; top:0; right:0; bottom:0; width:min(440px,100%); background:var(--cream); z-index:110; display:flex; flex-direction:column; transform:translateX(100%); visibility:hidden; transition:transform .3s ease, visibility .3s;}
-.cart-drawer.open{transform:none; visibility:visible;}
+.plan-label{font-size:13px; font-weight:600; color:var(--terracotta-dk); margin:10px 0 0; text-align:left;}
+.cart-backdrop{position:fixed; inset:0; background:rgba(36,20,8,.55); z-index:105; opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s linear .25s;}
+.cart-backdrop.open{opacity:1; visibility:visible; transition:opacity .25s, visibility 0s;}
+.cart-drawer{position:fixed; top:0; right:0; bottom:0; width:min(440px,100%); background:var(--cream); z-index:110; display:flex; flex-direction:column; transform:translateX(100%); visibility:hidden; transition:transform .3s ease, visibility 0s linear .3s;}
+.cart-drawer.open{transform:none; visibility:visible; transition:transform .3s ease, visibility 0s;}
 .cart-head{display:flex; justify-content:space-between; align-items:center; padding:calc(14px + env(safe-area-inset-top,0px)) 14px 10px 22px; border-bottom:1px solid var(--line);}
 .cart-head h3{font-size:22px; margin:0;}
 .cart-x{background:none; border:none; font-size:28px; line-height:1; width:44px; height:44px; cursor:pointer; color:var(--brown); border-radius:12px;}
@@ -616,10 +646,28 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
 .mobile-bar.has-cart .bar-left{display:none;} .mobile-bar.has-cart #barOrderBtn{flex:1;}
 .tap{display:inline-flex; align-items:center; min-height:44px;}
 .tap-ext{display:inline-block; padding:14px 8px; margin:-14px -8px;}
+@media(min-width:800px){#chulhaGrid{grid-template-columns:1fr 1fr;} .chulha-text{order:2;} .chulha-img{order:1;}}
+@media(min-width:800px){.mlh-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:32px; align-items:stretch;}}
+@media(min-width:800px){#storyGrid{grid-template-columns:1.1fr 1fr;}}
+.food-strip{display:grid; grid-auto-flow:column; grid-auto-columns:72%; gap:14px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory;} .food-strip-item{aspect-ratio:1/1; scroll-snap-align:start; min-height:0;} @media(min-width:760px){.food-strip{grid-auto-flow:row; grid-template-columns:repeat(5,1fr); overflow-x:visible;}}
+@media(min-width:800px){.cta-grid{display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:20px; text-align:left;} .cta-grid>div:first-child{text-align:left;} .cta-grid>div:first-child div{justify-content:flex-start;}}
+.skip{position:absolute; left:12px; top:-80px; z-index:200; background:#fff; color:var(--brown); padding:12px 18px; border-radius:12px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,.25);}
+.skip:focus{top:12px;}
+.food-strip:focus-visible{outline:2px solid var(--terracotta); outline-offset:4px; border-radius:16px;}
+.qty-btn:disabled{opacity:.4; cursor:not-allowed;}
+
+/* ===== Try before you subscribe ===== */
+#trial{scroll-margin-top:calc(var(--nav-h) + 8px); border-top:1px solid var(--line);}
+.menu-head + .menu-grid{margin-top:30px;}
+@media(min-width:1020px){.menu-grid.trial-grid{grid-template-columns:repeat(2,1fr); max-width:800px; margin-left:auto; margin-right:auto;}}
+.trial-link,.plan-try,.trial-cta a{display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:600; color:var(--terracotta-dk); text-decoration:underline; text-underline-offset:3px;}
+.trial-link{display:block; box-sizing:border-box; padding:10px 0; margin:0 0 6px;} .plan-try{justify-content:center;} .plan-2 .plan-try{color:#fff;}
+.trial-cta{text-align:center; margin:22px 0 0;} .trial-cta a{font-size:15px; padding:0 8px;}
 </style>
 </head>
 <body>
 
+<a class="skip" href="#menu">Skip to menu</a>
 <nav aria-label="Main">
   <div class="wrap nav-inner">
     <a href="#top" style="display:flex; align-items:center; gap:10px;">
@@ -627,7 +675,7 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
       <span class="display" style="font-size:19px; font-weight:600;">Rasodu Chulha</span>
     </a>
     <div class="nav-links">
-      <a href="#top">Home</a><a href="#menu">Menu</a><a href="#signature">Signature</a><a href="#plans">Meal Plans</a><a href="#story">Our Story</a><a href="#order-steps">Order</a>
+      <a href="#top">Home</a><a href="#menu">Menu</a><a href="#signature">Signature</a><a href="#trial">Try Meals</a><a href="#plans">Meal Plans</a><a href="#story">Our Story</a><a href="#order-steps">Order</a>
     </div>
     <div class="nav-actions">
       <button type="button" class="btn btn-primary" id="navOrderBtn" style="padding:0 18px; min-height:44px; white-space:nowrap;" onclick="orderNow()">Order Now</button>
@@ -638,12 +686,14 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
     <a href="#top" onclick="closeNav()">Home</a>
     <a href="#menu" onclick="closeNav()">Menu</a>
     <a href="#signature" onclick="closeNav()">Signature</a>
+    <a href="#trial" onclick="closeNav()">Try Before You Subscribe</a>
     <a href="#plans" onclick="closeNav()">Meal Plans</a>
     <a href="#story" onclick="closeNav()">Our Story</a>
     <a href="#order-steps" onclick="closeNav()">Order</a>
   </div>
 </nav>
 
+<main id="main">
 <!-- HERO -->
 <header id="top" style="padding:48px 0 64px;">
   <div class="wrap">
@@ -677,13 +727,14 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
     <div class="offer-banner reveal" data-offer-block hidden><div class="ob-title" data-offer="title"></div><p class="ob-valid" data-offer="valid"></p></div>
     <p class="offer-note" data-offer="note" data-offer-block hidden></p>
     <noscript><p class="offer-note" style="font-size:16px;">Our menu needs JavaScript to load. To order, please call <a href="tel:6355538898"><b>6355538898</b></a> or message us on <a href="https://wa.me/916355538898" target="_blank" rel="noopener"><b>WhatsApp</b></a>.</p></noscript>
-    <div class="menu-tabs" role="navigation" aria-label="Menu categories">
+    <nav class="menu-tabs" aria-label="Menu categories">
       <a class="menu-tab" href="#maggi">🍜 Maggi &amp; Indo-Chinese</a>
       <a class="menu-tab" href="#paratha">🫓 Paratha &amp; Curd</a>
       <a class="menu-tab" href="#signature">⭐ Our Signature</a>
       <a class="menu-tab" href="#sabzi">🍛 Sabzi Specials</a>
-      <a class="menu-tab" href="#plans">🍱 Monthly Meal Plans</a>
-    </div>
+      <a class="menu-tab" href="#trial">🍱 Try Before You Subscribe</a>
+      <a class="menu-tab" href="#plans">📅 Monthly Meal Plans</a>
+    </nav>
     <div class="cat" id="maggi" data-cat="maggi"></div>
     <div class="cat" id="paratha" data-cat="paratha"></div>
     <div class="cat" id="signature">
@@ -694,11 +745,19 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
   </div>
 </section>
 
+<!-- TRY BEFORE YOU SUBSCRIBE -->
+<section id="trial" style="padding:64px 0;">
+  <div class="wrap">
+    <div id="trialHost" data-cat="trial"></div>
+    <p class="trial-cta"><a href="#plans">Like it? Upgrade to a Monthly Meal Plan &rarr;</a></p>
+  </div>
+</section>
+
 <!-- MONTHLY MEAL PLANS -->
 <section id="plans" style="background:var(--cream2);">
   <div class="wrap">
     <div class="menu-head" style="margin-bottom:34px;">
-      <h2 class="display">🍱 MONTHLY MEAL PLANS</h2>
+      <h2 class="display">📅 MONTHLY MEAL PLANS</h2>
       <p>26 Meals • Fresh Homemade Food</p>
     </div>
     <div class="plans-grid" id="plansHost"></div>
@@ -723,7 +782,6 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
     </div>
   </div>
 </section>
-<style>@media(min-width:800px){#chulhaGrid{grid-template-columns:1fr 1fr;} .chulha-text{order:2;} .chulha-img{order:1;}}</style>
 
 <!-- MADE LIKE HOME -->
 <section>
@@ -755,7 +813,6 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
     </div>
   </div>
 </section>
-<style>@media(min-width:800px){.mlh-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:32px; align-items:stretch;}}</style>
 
 <!-- HOW TO ORDER -->
 <section id="order-steps">
@@ -791,7 +848,6 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
     </div>
   </div>
 </section>
-<style>@media(min-width:800px){#storyGrid{grid-template-columns:1.1fr 1fr;}}</style>
 
 <!-- TRUST -->
 <section>
@@ -844,7 +900,7 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
       <h2 class="display" style="font-size:clamp(24px,4vw,32px); font-weight:600; margin:0 0 10px;">Made Fresh. Served With Love.</h2>
       <p style="color:#5c4636; max-width:440px; margin:0 auto;">Every dish is prepared fresh to order, the way it's made at home.</p>
     </div>
-    <div class="food-strip">
+    <div class="food-strip" tabindex="0" role="group" aria-label="Photos of our food">
       <div class="foodtile panel reveal food-strip-item"><img class="food-photo" src="assets/thali.webp" width="360" height="485" alt="Complete Authentic Rajasthani Dal Baati plate" loading="lazy" decoding="async"></div>
       <div class="foodtile panel reveal food-strip-item"><img class="food-photo" src="assets/baati.webp" width="360" height="485" alt="Golden Rajasthani baati close-up" loading="lazy" decoding="async"></div>
       <div class="foodtile panel reveal food-strip-item"><img class="food-photo" src="assets/dal.webp" width="360" height="485" alt="Traditional dal being served" loading="lazy" decoding="async"></div>
@@ -853,7 +909,6 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
     </div>
   </div>
 </section>
-<style>.food-strip{display:grid; grid-auto-flow:column; grid-auto-columns:72%; gap:14px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory;} .food-strip-item{aspect-ratio:1/1; scroll-snap-align:start; min-height:0;} @media(min-width:760px){.food-strip{grid-auto-flow:row; grid-template-columns:repeat(5,1fr); overflow-x:visible;}}</style>
 
 <!-- CTA -->
 <section style="background:linear-gradient(135deg,#A34D22,#7a3714); color:#fff;">
@@ -873,7 +928,8 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
     </div>
   </div>
 </section>
-<style>@media(min-width:800px){.cta-grid{display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:20px; text-align:left;} .cta-grid>div:first-child{text-align:left;} .cta-grid>div:first-child div{justify-content:flex-start;}}</style>
+
+</main>
 
 <!-- FOOTER -->
 <footer style="background:var(--brown-dk); color:#d8c6b0; padding:44px 0 calc(100px + env(safe-area-inset-bottom,0px));">
@@ -917,15 +973,15 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
 </footer>
 
 <!-- MOBILE STICKY BAR -->
-<div class="mobile-bar">
+<aside class="mobile-bar" aria-label="Quick order bar">
   <div class="bar-left"><div class="offer-mini" data-offer="mini" data-offer-block hidden></div><a class="tap-ext" href="tel:6355538898" style="font-size:13px; font-weight:600;">6355538898</a></div>
   <button type="button" class="btn btn-primary" id="barOrderBtn" style="padding:13px 22px; font-size:16px;" onclick="orderNow()">Order Now</button>
-</div>
+</aside>
 
 <!-- WHATSAPP FAB -->
-<a class="wa-fab" target="_blank" rel="noopener" aria-label="Order on WhatsApp" href="https://wa.me/916355538898?text=Hi%20Rasodu%20Chulha%2C%20I%20would%20like%20to%20place%20an%20order.">
+<aside aria-label="WhatsApp ordering"><a class="wa-fab" target="_blank" rel="noopener" aria-label="Order on WhatsApp" href="https://wa.me/916355538898?text=Hi%20Rasodu%20Chulha%2C%20I%20would%20like%20to%20place%20an%20order.">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.7.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5s-.5-1.3-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.2 1.6 2.5 3.9 3.4.5.2 1 .4 1.3.5.5.2 1 .1 1.4.1.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
-</a>
+</a></aside>
 
 <!-- CART DRAWER -->
 <div id="cartBackdrop" class="cart-backdrop" onclick="closeCart()"></div>
@@ -981,19 +1037,13 @@ nav{position:sticky; top:0; z-index:70; backdrop-filter:blur(10px); background:r
 <script>
 let qty = 1;
 const SITE_CONFIG = {
-  SITE_URL: 'https://softwarengineeringanil.github.io/Rasodu-chulha',                 // set at deploy time (see DEPLOY-CHECKLIST.md)
   BRAND_NAME: 'Rasodu Chulha',
   WHATSAPP_NUMBER: '916355538898',
-  PHONE_NUMBER: '6355538898',
   CURRENCY: 'INR',
   MIN_QTY: 1,
   MAX_QTY: 20,
-  LIVE_TRACKING_ENABLED: false, // needs a real backend, see TRACKING-SETUP.md
   ANALYTICS_ENABLED: false,     // enable only after GA_MEASUREMENT_ID is set
-  GA_MEASUREMENT_ID: '',        // e.g. G-XXXXXXXXXX (public ID, not a secret)
-  BACKEND_URL: '',
-  MAP_PROVIDER: '',
-  MAP_API_KEY: ''               // public, domain-restricted key only, never a private key
+  GA_MEASUREMENT_ID: ''         // e.g. G-XXXXXXXXXX (public ID, not a secret)
 };
 const getPrice = () => getCurrentPrice(MENU_DATA.signature);   // Dal Baati price: MENU_DATA.signature, resolved by getCurrentPrice()
 const MIN_QTY = SITE_CONFIG.MIN_QTY, MAX_QTY = SITE_CONFIG.MAX_QTY;
@@ -1082,6 +1132,13 @@ function setFieldError(id, msg){
   input.setAttribute('aria-invalid', msg ? 'true' : 'false');
   return !msg;
 }
+let lastWa = { msg: '', t: 0 };
+function openWhatsApp(message){   // single place that builds the wa.me URL; ignores an identical double-tap within 1.5s
+  const now = Date.now(); if(message === lastWa.msg && now - lastWa.t < 1500) return false;
+  lastWa = { msg: message, t: now };
+  window.open('https://wa.me/' + SITE_CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+  return true;
+}
 function submitOrder(e){
   syncOfferState();
   e.preventDefault();
@@ -1113,7 +1170,7 @@ function submitOrder(e){
   if(notes) lines.push('', 'Delivery instructions:', notes);
   lines.push('', 'Please confirm availability, final amount and delivery details.', '', 'Thank you.');
   Analytics.track('whatsapp_order_click', { item_name: 'Dal Baati Royal Thali', quantity: qty, value: total, currency: SITE_CONFIG.CURRENCY });
-  window.open(`https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  openWhatsApp(lines.join('\n'));
   closeModal();
   return false;
 }
@@ -1147,10 +1204,10 @@ document.addEventListener('click', e => {
   else if(href.includes('instagram.com')) Analytics.track('instagram_click');
   else if(href.startsWith('#') && a.closest('nav,footer')) Analytics.track('navigation_click', { section: href.slice(1) });
 });
-const plateEl = document.getElementById('menu');
-if(plateEl && 'IntersectionObserver' in window){
+const menuEl = document.getElementById('menu');
+if(menuEl && 'IntersectionObserver' in window){
   const menuIo = new IntersectionObserver(en => { if(en[0].isIntersecting){ Analytics.track('view_menu'); menuIo.disconnect(); } }, { threshold: .05 });
-  menuIo.observe(plateEl);
+  menuIo.observe(menuEl);
 }
 
 
@@ -1207,6 +1264,13 @@ const MENU_DATA = {
         { name: "Methi Matar Mushroom", desc: "Creamy methi, peas & mushroom curry", regularPrice: 199 },
       ]
     },
+    // One-day trials of the monthly plans. monthlyPlan = the plan (in `plans` below) it leads to. No offerPrice: trial prices are never discounted.
+    { id: "trial", title: "🍱 TRY BEFORE YOU SUBSCRIBE", sub: "Try → Like → Subscribe", asSection: true,
+      items: [
+        { name: "Roti Meal — One Day Trial", desc: "A one-day trial of our homestyle Roti Meal. Perfect for trying our daily meal before subscribing to the monthly plan.", regularPrice: 160, monthlyPlan: "DAILY ROTI MEAL" },
+        { name: "Complete Ghar Ka Khana — One Day Trial", desc: "A one-day trial of our Complete Ghar Ka Khana meal. Try our homemade-style meal before choosing the monthly plan.", regularPrice: 180, monthlyPlan: "COMPLETE GHAR KA KHANA" },
+      ]
+    },
   ],
   signature: { name: "Dal Baati Royal Thali", desc: "2 Dal Baati + Chutneys + Fresh Salad + Papad", regularPrice: 249, offerPrice: 199, note: "Our traditional Rajasthani comfort meal, made with pure homemade desi ghee." },
   plans: [
@@ -1219,6 +1283,7 @@ const MENU_DATA = {
 /* ============ Menu rendering + cart ============ */
 const fmt = n => '\u20B9' + Number(n).toLocaleString('en-IN');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const titleCase = s => s.toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase());
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const CATALOG = {};      // id -> { id, name, price }
 let cart = {};           // id -> quantity
@@ -1260,7 +1325,7 @@ function updateStructuredData(){   // keeps the JSON-LD in step with the prices 
   });
   const plans = [];
   MENU_DATA.plans.forEach(p => {
-    if(p.price) plans.push(schemaItem(p.name.toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase()) + ' (Monthly Plan)', p.desc, p.price));
+    if(p.price) plans.push(schemaItem(titleCase(p.name) + ' (Monthly Plan)', p.desc, p.price));
     else p.options.forEach(o => plans.push(schemaItem('Double Meal Plan \u2014 ' + o.label, p.desc, o.price)));
   });
   sections.push({ '@type': 'MenuSection', name: 'Monthly Meal Plans', description: '26 Meals \u2022 Fresh Homemade Food', hasMenuItem: plans });
@@ -1272,6 +1337,8 @@ let offerWasActive = isOpeningOfferActive();
 function refreshPrices(){
   document.querySelectorAll('[data-price-for]').forEach(el => { el.innerHTML = priceInner(CATALOG[el.dataset.priceFor]); });
   renderModalPrice(); updateTotals(); applyOffer(); refreshCart(); updateStructuredData();
+  const d = document.getElementById('cartDrawer');
+  if(d.classList.contains('open') && !d.contains(document.activeElement)) document.getElementById('cartClose').focus();
 }
 function syncOfferState(){
   const now = isOpeningOfferActive(); if(now === offerWasActive) return;
@@ -1283,26 +1350,37 @@ function scheduleOfferExpiry(){   // one timer, re-armed in <=24-day steps (setT
   setTimeout(() => { syncOfferState(); scheduleOfferExpiry(); }, Math.min(offerEndMs() - Date.now() + 500, 2147483647));
 }
 document.addEventListener('visibilitychange', () => { if(!document.hidden) syncOfferState(); });
+window.addEventListener('pageshow', e => { if(e.persisted) syncOfferState(); });   // back/forward cache restore
 
 function ctlHTML(id){
   const it = CATALOG[id], q = cart[id] || 0, n = esc(it.label || it.name);
   if(!q) return '<button type="button" class="btn btn-primary add-btn" data-act="add" data-id="' + id + '" aria-label="Order ' + n + '">Order</button>';
-  return '<div class="stepper" role="group" aria-label="' + n + ' quantity"><button type="button" class="qty-btn" data-act="dec" data-id="' + id + '" aria-label="Decrease ' + n + '">\u2212</button><span class="qv">' + q + '</span><button type="button" class="qty-btn" data-act="inc" data-id="' + id + '" aria-label="Increase ' + n + '">+</button></div>';
+  return '<div class="stepper" role="group" aria-label="' + n + ' quantity"><button type="button" class="qty-btn" data-act="dec" data-id="' + id + '" aria-label="Decrease ' + n + '">\u2212</button><span class="qv">' + q + '</span><button type="button" class="qty-btn" data-act="inc" data-id="' + id + '"' + (q >= MAX_QTY ? ' disabled' : '') + ' aria-label="Increase ' + n + '">+</button></div>';
 }
-function itemCard(it){
-  return '<article class="card menu-item reveal"><h4 class="display">' + esc(it.name) + '</h4><p class="desc">' + esc(it.desc) + '</p><div class="item-foot">' + priceHTML(it) + '<div data-ctl="' + it.id + '">' + ctlHTML(it.id) + '</div></div></article>';
+function monthlyLink(it){   // trial -> the monthly plan it leads to (price read from MENU_DATA.plans)
+  const p = it.monthlyPlan && MENU_DATA.plans.find(x => x.name === it.monthlyPlan); if(!p) return '';
+  return '<a class="trial-link" href="#plans">Monthly option: ' + esc(titleCase(p.name)) + ' \u2014 ' + fmt(p.price) + ' / month <span aria-hidden="true">\u2192</span></a>';
+}
+function itemCard(it, tag){
+  tag = tag || 'h4';   // section-level categories (h2) use h3 for items
+  return '<article class="card menu-item reveal"><' + tag + ' class="display">' + esc(it.name) + '</' + tag + '><p class="desc">' + esc(it.desc) + '</p>' + monthlyLink(it) + '<div class="item-foot">' + priceHTML(it) + '<div data-ctl="' + it.id + '">' + ctlHTML(it.id) + '</div></div></article>';
 }
 function applyOffer(){
   const o = MENU_DATA.offer, on = isOpeningOfferActive();
   document.querySelectorAll('[data-offer]').forEach(el => { if(o[el.dataset.offer] != null) el.textContent = o[el.dataset.offer]; });
   document.querySelectorAll('[data-offer-block]').forEach(el => { el.hidden = !on; });
 }
+function planTrialLink(p){   // plan -> its one-day trial
+  const t = MENU_DATA.categories.flatMap(c => c.items).find(i => i.monthlyPlan === p.name); if(!t) return '';
+  return '<a class="plan-try" href="#trial">Try it first: one-day trial ' + fmt(t.regularPrice) + '</a>';
+}
 function renderMenu(){
   applyOffer();
   MENU_DATA.categories.forEach(c => {
     const host = document.querySelector('[data-cat="' + c.id + '"]'); if(!host) return;
     c.items.forEach(it => { it.id = c.id + '-' + slug(it.name); CATALOG[it.id] = it; });
-    let html = '<div class="cat-head"><h3 class="display">' + esc(c.title) + '</h3>' + (c.sub ? '<p>' + esc(c.sub) + '</p>' : '') + '</div><div class="menu-grid">' + c.items.map(itemCard).join('') + '</div>';
+    let html = (c.asSection ? '<div class="menu-head"><h2 class="display">' + esc(c.title) + '</h2>' + (c.sub ? '<p>' + esc(c.sub) + '</p>' : '') + '</div>'
+      : '<div class="cat-head"><h3 class="display">' + esc(c.title) + '</h3>' + (c.sub ? '<p>' + esc(c.sub) + '</p>' : '') + '</div>') + '<div class="menu-grid' + (c.asSection ? ' trial-grid' : '') + '">' + c.items.map(it => itemCard(it, c.asSection ? 'h3' : 'h4')).join('') + '</div>';
     if(c.addons){
       html += '<div class="addons reveal"><h4 class="display">' + esc(c.addonsTitle) + '</h4><div class="addon-list">' + c.addons.map(a => {
         a.id = 'addon-' + slug(a.name); a.label = a.name + ' (paratha add-on)'; CATALOG[a.id] = a;
@@ -1313,8 +1391,8 @@ function renderMenu(){
   });
   document.getElementById('sigHost').innerHTML =
     '<div class="sig-card"><div class="order-section-grid" id="orderGrid">' +
-    '<div class="img-wrap reveal"><img class="food-photo" src="assets/thali.webp" width="360" height="485" alt="Dal Baati Royal Thali with dal baati, chutneys, fresh salad and papad" loading="lazy" decoding="async"></div>' +
-    '<div class="card reveal"><h3 class="display" style="font-size:26px; margin:0;">\uD83E\uDD58 ' + esc(SIG.name.toUpperCase()) + '</h3>' +
+    '<div class="img-wrap reveal"><img class="food-photo" src="assets/thali.webp" width="360" height="485" alt="Dal Baati thali with dal, baati, chutneys, pickle and fresh salad" loading="lazy" decoding="async"></div>' +
+    '<div class="card reveal"><h4 class="display" style="font-size:26px; margin:0;">\uD83E\uDD58 ' + esc(SIG.name.toUpperCase()) + '</h4>' +
     '<p class="sig-desc">' + esc(SIG.desc) + '</p>' +
     priceHTML(SIG, 'sig-price') +
     '<p class="sig-note">' + esc(SIG.note) + '</p>' +
@@ -1325,7 +1403,7 @@ function renderMenu(){
     '<a class="btn btn-outline" style="width:100%; padding:16px 30px;" href="tel:6355538898">Call&nbsp;6355538898</a>' +
     '<p style="font-size:12.5px; color:#6f5645; margin:14px 0 0;">Order via WhatsApp for availability and delivery details.</p></div></div></div>';
   document.getElementById('plansHost').innerHTML = MENU_DATA.plans.map((p, i) =>
-    '<article class="plan plan-' + (i + 1) + ' reveal"><div class="plan-emoji" aria-hidden="true">' + p.emoji + '</div><h3 class="display plan-name">' + esc(p.name) + '</h3><p class="plan-desc">' + esc(p.desc) + '</p>' +
+    '<article class="plan plan-' + (i + 1) + ' reveal"><div class="plan-emoji" aria-hidden="true">' + p.emoji + '</div><h3 class="display plan-name">' + esc(p.name) + '</h3><p class="plan-desc">' + esc(p.desc) + '</p>' + planTrialLink(p) +
     (p.price ? '<div class="plan-price">' + fmt(p.price) + ' <small>/ Month</small></div>' :
       '<p class="plan-label">Options:</p><ul class="plan-opts">' + p.options.map(o => '<li><span>' + esc(o.label) + '</span><b>' + fmt(o.price) + '</b></li>').join('') + '</ul>') + '</article>').join('');
   renderModalPrice();
@@ -1345,7 +1423,7 @@ function renderCartBody(){
   body.innerHTML = ids.map(id => {
     const it = CATALOG[id], q = cart[id], n = esc(it.label || it.name);
     return '<div class="cart-line" data-line="' + id + '"><div class="cl-top"><span class="cl-name">' + n + '</span><button type="button" class="link-btn" data-act="rm" data-id="' + id + '" aria-label="Remove ' + n + '">Remove</button></div>' +
-      '<div class="cl-row"><div class="stepper" role="group" aria-label="' + n + ' quantity"><button type="button" class="qty-btn" data-act="dec" data-id="' + id + '" aria-label="Decrease ' + n + '">\u2212</button><span class="qv">' + q + '</span><button type="button" class="qty-btn" data-act="inc" data-id="' + id + '" aria-label="Increase ' + n + '">+</button></div>' +
+      '<div class="cl-row"><div class="stepper" role="group" aria-label="' + n + ' quantity"><button type="button" class="qty-btn" data-act="dec" data-id="' + id + '" aria-label="Decrease ' + n + '">\u2212</button><span class="qv">' + q + '</span><button type="button" class="qty-btn" data-act="inc" data-id="' + id + '"' + (q >= MAX_QTY ? ' disabled' : '') + ' aria-label="Increase ' + n + '">+</button></div>' +
       '<span class="cl-price">' + fmt(getCurrentPrice(it)) + ' each</span><span class="cl-sub" aria-label="Subtotal">' + fmt(getCurrentPrice(it) * q) + '</span></div></div>';
   }).join('');
 }
@@ -1369,7 +1447,8 @@ function openCart(){
   document.getElementById('cartBackdrop').classList.add('open'); d.classList.add('open'); d.removeAttribute('inert');
   document.body.style.overflow = 'hidden';
   Analytics.track('view_cart', { value: cartTotal(), currency: SITE_CONFIG.CURRENCY });
-  setTimeout(() => document.getElementById('cartClose').focus(), 30);
+  const closeBtn = document.getElementById('cartClose'); closeBtn.focus();
+  requestAnimationFrame(() => { if(!d.contains(document.activeElement)) closeBtn.focus(); });
 }
 function closeCart(){
   const d = document.getElementById('cartDrawer'); if(!d.classList.contains('open')) return;
@@ -1392,7 +1471,7 @@ document.addEventListener('click', e => {
     syncOfferState();
     if(!cartCount()) return;
     Analytics.track('whatsapp_order_click', { item_count: cartCount(), value: cartTotal(), currency: SITE_CONFIG.CURRENCY });
-    window.open('https://wa.me/' + SITE_CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(cartMessage()), '_blank', 'noopener'); return;
+    openWhatsApp(cartMessage()); return;
   }
   if(act === 'clear'){ cart = {}; refreshCart(); announce('Order cleared'); return; }
   const cur = cart[id] || 0;
@@ -1405,7 +1484,8 @@ document.addEventListener('click', e => {
   const scope = inDrawer ? document.querySelector('[data-line="' + id + '"]') : document.querySelector('[data-ctl="' + id + '"]');
   const want = (act === 'add' || act === 'inc') ? '[data-act="inc"]' : (cart[id] ? '[data-act="dec"]' : '[data-act="add"]');
   const target = scope && scope.querySelector(want);
-  if(target) target.focus(); else if(inDrawer) document.getElementById('cartClose').focus();
+  if(target && !target.disabled) target.focus();
+  else { const alt = scope && scope.querySelector('[data-act="dec"]'); if(alt) alt.focus(); else if(inDrawer) document.getElementById('cartClose').focus(); }
 });
 document.addEventListener('keydown', e => {
   const d = document.getElementById('cartDrawer'); if(!d.classList.contains('open')) return;
@@ -1414,8 +1494,10 @@ document.addEventListener('keydown', e => {
 (function(){ const n = document.querySelector('nav'); const set = () => document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px'); set(); window.addEventListener('resize', set); if(window.ResizeObserver) new ResizeObserver(set).observe(n); })();
 renderMenu(); refreshCart(); updateStructuredData(); scheduleOfferExpiry();
 
-const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }); }, {threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }); }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+} else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 </script>
 </body>
 </html>
