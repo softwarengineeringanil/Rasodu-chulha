@@ -1,0 +1,17 @@
+{
+  "name": "rasodu-chulha-site-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test tooling for the Rasodu Chulha static site. Nothing here is published to GitHub Pages (see _config.yml).",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:worker && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:worker": "node --test payments/worker/test/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "1.63.0"
+  }
+}

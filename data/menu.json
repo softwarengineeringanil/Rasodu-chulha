@@ -1,0 +1,412 @@
+{
+  "_note": "Single source of truth for the enquiry-only catalogue (the Dal Baati Royal Thali is the only cart-enabled product and lives in index.html as data-product / data-id / data-price). Edit here, then run: python3 tools/build_menu.py. price is null and priceStatus is 'enquiry' until the owner confirms a CURRENT price. Historical prices from the old site are deliberately NOT stored. 'image' is an optional path under assets/img/; with none, the card is text-led.",
+  "whatsapp": "916355538898",
+  "categories": [
+    {
+      "id": "maggi",
+      "anchor": "cat-maggi",
+      "title": "Maggi & Indo-Chinese",
+      "sub": "Quick comfort and Indo-Chinese favourites.",
+      "items": [
+        {
+          "id": "classic-masala-maggi",
+          "name": "Classic Masala Maggi",
+          "desc": "Simple, spicy & comforting.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "veggie-masala-maggi",
+          "name": "Veggie Masala Maggi",
+          "desc": "Maggi loaded with fresh vegetables.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "korean-fire-maggi",
+          "name": "Korean Fire Maggi",
+          "desc": "Spicy Korean-style flavour.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "desi-chilli-paneer",
+          "name": "Desi Chilli Paneer",
+          "desc": "Crispy paneer tossed in desi chilli sauce.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "chilli-mushroom-magic",
+          "name": "Chilli Mushroom Magic",
+          "desc": "Mushroom tossed with peppers & sauces.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "crispy-soya-chilli",
+          "name": "Crispy Soya Chilli",
+          "desc": "Crunchy soya with spicy chilli flavours.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "soya-seekh-kebabs",
+          "name": "Soya Seekh Kebabs",
+          "desc": "6 pcs • Spiced & grilled soya kebabs.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "dry-manchurian-bites",
+          "name": "Dry Manchurian Bites",
+          "desc": "Crispy vegetable Manchurian.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "manchurian-gravy-delight",
+          "name": "Manchurian Gravy Delight",
+          "desc": "Manchurian served in rich spicy gravy.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "gobi-manchurian-crunch",
+          "name": "Gobi Manchurian Crunch",
+          "desc": "Crispy cauliflower in Indo-Chinese sauce.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "paneer-manchurian",
+          "name": "Paneer Manchurian",
+          "desc": "Soft paneer with spicy Manchurian sauce.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "crispy-corn-crunch",
+          "name": "Crispy Corn Crunch",
+          "desc": "Golden crispy corn with masala.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "classic-veg-fried-rice",
+          "name": "Classic Veg Fried Rice",
+          "desc": "Fragrant rice with fresh vegetables.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "schezwan-fire-fried-rice",
+          "name": "Schezwan Fire Fried Rice",
+          "desc": "Spicy Schezwan-style fried rice.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "bharwa-mirchi-pakoda",
+          "name": "Bharwa Mirchi Pakoda",
+          "desc": "Stuffed green chilli fritters.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "paneer-pakoda",
+          "name": "Paneer Pakoda",
+          "desc": "Crispy spiced paneer fritters.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "bharwa-bread-pakoda",
+          "name": "Bharwa Bread Pakoda",
+          "desc": "Stuffed & crispy bread pakoda.",
+          "price": null,
+          "category": "maggi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "paratha",
+      "anchor": "cat-paratha",
+      "title": "Paratha & Curd",
+      "sub": "Stuffed parathas, simple and filling.",
+      "items": [
+        {
+          "id": "amritsari-aloo-paratha",
+          "name": "Amritsari Aloo Paratha",
+          "desc": "2 paratha with curd • Potato-stuffed Punjabi favourite.",
+          "price": null,
+          "category": "paratha",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "royal-paneer-paratha",
+          "name": "Royal Paneer Paratha",
+          "desc": "Generously stuffed paneer paratha.",
+          "price": null,
+          "category": "paratha",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "masaledar-gobi-paratha",
+          "name": "Masaledar Gobi Paratha",
+          "desc": "Spiced cauliflower stuffing.",
+          "price": null,
+          "category": "paratha",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "garden-fresh-mix-veg-paratha",
+          "name": "Garden Fresh Mix Veg Paratha",
+          "desc": "Mixed vegetable stuffed paratha.",
+          "price": null,
+          "category": "paratha",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "methi-thepla",
+          "name": "Methi Thepla",
+          "desc": "4 pcs with curd • Soft, flavourful methi thepla.",
+          "price": null,
+          "category": "paratha",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        }
+      ],
+      "addons_title": "Paratha add-ons",
+      "addons": [
+        {
+          "id": "extra-onion",
+          "name": "Extra Onion",
+          "price": null,
+          "category": "addons",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": true,
+          "image": null
+        },
+        {
+          "id": "cheese",
+          "name": "Cheese",
+          "price": null,
+          "category": "addons",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": true,
+          "image": null
+        },
+        {
+          "id": "garlic-chutney",
+          "name": "Garlic Chutney",
+          "price": null,
+          "category": "addons",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": true,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "sabzi",
+      "anchor": "cat-sabzi",
+      "title": "Sabzi Specials",
+      "sub": "Rich, homestyle curries.",
+      "items": [
+        {
+          "id": "dum-aloo-royal",
+          "name": "Dum Aloo Royal",
+          "desc": "Kashmiri-style baby potatoes in rich gravy.",
+          "price": null,
+          "category": "sabzi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "paneer-lababdar-delight",
+          "name": "Paneer Lababdar Delight",
+          "desc": "Creamy tomato-based paneer curry.",
+          "price": null,
+          "category": "sabzi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "paneer-do-pyaza",
+          "name": "Paneer Do Pyaza",
+          "desc": "Paneer cooked with onions & aromatic spices.",
+          "price": null,
+          "category": "sabzi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "matar-paneer-gharwala",
+          "name": "Matar Paneer Gharwala",
+          "desc": "Classic homestyle peas & paneer curry.",
+          "price": null,
+          "category": "sabzi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "matar-mushroom-masala",
+          "name": "Matar Mushroom Masala",
+          "desc": "Peas & mushroom in desi masala.",
+          "price": null,
+          "category": "sabzi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        },
+        {
+          "id": "methi-matar-mushroom",
+          "name": "Methi Matar Mushroom",
+          "desc": "Creamy methi, peas & mushroom curry.",
+          "price": null,
+          "category": "sabzi",
+          "priceStatus": "enquiry",
+          "availability": "ask",
+          "order": "whatsapp-enquiry",
+          "addon": false,
+          "image": null
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "id": "trial-roti-meal",
+      "name": "Roti Meal — One Day Trial"
+    },
+    {
+      "id": "trial-complete-ghar-ka-khana",
+      "name": "Complete Ghar Ka Khana — One Day Trial"
+    }
+  ]
+}

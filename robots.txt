@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://softwarengineeringanil.github.io/Rasodu-chulha/sitemap.xml
+Sitemap: https://anilmakhija.github.io/Rasodu-chulha/sitemap.xml

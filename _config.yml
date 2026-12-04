@@ -1,0 +1,16 @@
+# GitHub Pages (Jekyll) — keep server-side code, tests and build tooling out of the published site.
+exclude:
+  - payments
+  - tools
+  - data
+  - tests
+  - docs
+  - node_modules
+  - test-results
+  - playwright-report
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - README.md
+  - AUDIT-REPORT.md
+  - .github

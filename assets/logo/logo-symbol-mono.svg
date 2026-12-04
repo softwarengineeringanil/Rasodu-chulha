@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t"><title id="t">Rasodu Chulha symbol, single colour</title>
+<path d="M16 112V64C16 46 29 40 39 29C46 21 55 18 60 6C65 18 74 21 81 29C91 40 104 46 104 64V112" fill="none" stroke="#493021" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill-rule="evenodd" fill="#493021" d="M20 110C20 88 30 76 40 71H80C90 76 100 88 100 110ZM46 110V97a14 14 0 0 1 28 0V110Z"/>
+<g transform="translate(0 2)"><path fill="#493021" d="M60 106C51.500 106 50 98 55 92c1 3 3 4 4 3-1-5 1-9 4-12 0 6 6 9 6 15 0 4-3 8-9 8Z"/></g>
+<mask id="crack" maskUnits="userSpaceOnUse" x="30" y="20" width="60" height="50"><rect x="30" y="20" width="60" height="50" fill="#fff"/><path d="M66 31Q60 39 63 46L57 56M63 46L74 50" stroke="#000" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" fill="none"/></mask>
+<circle cx="60" cy="47" r="21.500" fill="#493021" mask="url(#crack)"/>
+<rect x="33" y="62" width="54" height="10" rx="5" fill="#493021"/>
+<rect x="14" y="110" width="92" height="4.500" rx="2.250" fill="#493021"/>
+</svg>

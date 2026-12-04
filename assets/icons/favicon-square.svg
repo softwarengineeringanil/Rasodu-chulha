@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t"><title id="t">Rasodu Chulha</title>
+<rect width="120" height="120" fill="#F6E9D5"/><g transform="translate(9 7) scale(.85)"><path d="M20 110C20 88 30 76 40 71H80C90 76 100 88 100 110Z" fill="#9E472D"/>
+<circle cx="60" cy="47" r="21.500" fill="#D9A441"/>
+<path d="M66 32.500Q60 39 63 46L58 55M63 46L72 50" stroke="#493021" stroke-opacity=".7" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M42.500 45C43.500 38 48 33.500 54 31.500" stroke="#F6E9D5" stroke-opacity=".8" stroke-width="2.600" stroke-linecap="round" fill="none"/>
+<rect x="33" y="62" width="54" height="10" rx="5" fill="#493021"/>
+<path d="M46 110V97a14 14 0 0 1 28 0V110Z" fill="#493021"/>
+<g transform="translate(0 2)"><path d="M60 106C51.500 106 50 98 55 92c1 3 3 4 4 3-1-5 1-9 4-12 0 6 6 9 6 15 0 4-3 8-9 8Z" fill="#D9A441"/>
+<path d="M60 106c-3.500 0-5-2.500-3.500-5.500 1 1.500 2.500 1.500 3-.5 1 1.500 4.500 2.500 4.500 5.500 0 .5-1.500.5-4 .5Z" fill="#F6E9D5"/></g>
+<rect x="47.500" y="105" width="25" height="4.500" rx="2.200" fill="#9E472D" transform="rotate(-9 60 107)"/>
+<rect x="47.500" y="105" width="25" height="4.500" rx="2.200" fill="#9E472D" transform="rotate(9 60 107)"/>
+<rect x="14" y="110" width="92" height="4.500" rx="2.250" fill="#493021"/></g>
+</svg>

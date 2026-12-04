@@ -1,0 +1,58 @@
+# Test report — 4 Dec 2026
+
+All numbers below come from a real run (`npm test`, 2 m 41 s, Chromium, Linux). Nothing is estimated.
+
+## Summary
+
+| Test category | Total | Passed | Failed | Blocked |
+|---|---:|---:|---:|---:|
+| Unit (pricing, cart, validation, consistency) | 39 | 39 | 0 | 0 |
+| UI / E2E (homepage, menu, cart, checkout) | 57 | 57 | 0 | 0 |
+| Payment: Playwright API + UI (real Worker, mocked Razorpay) | 38 | 38 | 0 | 0 |
+| Payment: Worker unit/API (`payments/worker/test`) | 35 | 35 | 0 | 0 |
+| Responsive (8 widths × 6 checks) | 48 | 48 | 0 | 0 |
+| Accessibility (axe WCAG 2.1 A/AA + manual-style checks) | 17 | 17 | 0 | 0 |
+| SEO / performance | 19 | 19 | 0 | 0 |
+| Analytics (mocked gtag) | 12 | 12 | 0 | 0 |
+| **Total** | **265** | **265** | **0** | **0** |
+
+Lighthouse (run on the final local build, headless Chromium, default throttling): **mobile** performance 95, accessibility 100, best-practices 100, SEO 100 (LCP 2.9 s, CLS 0, TBT 0 ms); **desktop** 100/100/100/100 (LCP 0.8 s, CLS 0). Lighthouse is not part of `npm test`.
+
+## Baseline (before this work)
+The repository had **no site tests**. Only the 35 payments-Worker tests existed (all passing). Live site checked by fetch: still the older build (no `core.js`/`pay.js`, FSSAI number shown, old OG title).
+
+## Defects found by the new tests and fixed
+| Found by | Defect | Fix |
+|---|---|---|
+| axe (accessibility) | 28 "Ask About This Dish" links had an accessible name that did not contain their visible text (WCAG 2.5.3) | `tools/build_menu.py` label now starts with the visible text; menu regenerated |
+| axe | Three social-media cards: same WCAG 2.5.3 problem | `aria-label` removed; "(opens in a new tab)" added as screen-reader-only text |
+| analytics test (earlier audit) | `purchase` re-sent on refresh; `view_item_list` never fired on phones | one-time purchase per order ref; observer margin |
+| header test (earlier audit) | duplicate "Order on WhatsApp" on desktop | CSS fix |
+Test-authoring mistakes found while writing the suite (not site bugs): wrong item count (26 vs 28), a selector not scoped to its category, measuring the drawer mid-animation, an over-strict font/format assumption (fonts are self-hosted WOFF2; `og-image.jpg` must stay JPEG).
+
+## Do the tests really catch regressions? (mutation checks, then reverted)
+| Deliberate breakage | Result |
+|---|---|
+| COD fee multiplied per unit | 3 unit tests and 2 browser pricing tests failed |
+| Signature comparison always true | 5 Worker tests and 4 browser payment tests failed |
+| Purchase de-duplication removed | the "no duplicate on refresh" test failed |
+Files were restored byte-for-byte and the suites re-run green.
+
+## Failed or blocked tests
+None failed. None blocked. **Not covered by automation** (needs you or external access):
+
+| Item | Why | Impact | Action | Needs you? |
+|---|---|---|---|---|
+| Real Razorpay test-mode checkout, real webhook delivery | Sandbox cannot reach Razorpay; no account/keys | Payment is proven against a faithful mock only | `payments/README.md` §5 | **Yes** |
+| Live-site journey after deploy | Changes are not pushed; live is the old build | Fixes not visible to customers yet | Push, wait for Pages, repeat the manual checks in `tests/README.md` | **Yes** |
+| GitHub Actions `tests.yml` | Only runs on GitHub | Unverified until first push | Push and check the run | Yes |
+| GA4 real data | No measurement ID | Events tested with a mock only | Add `G-…` ID; check DebugView | **Yes** |
+| iOS Safari / real phones, real WhatsApp | No devices | Chromium emulation only | Quick manual test | Yes |
+| Firefox / WebKit | Only Chromium installed | Cross-browser untested | `npx playwright install` and add projects if wanted | Optional |
+
+## Verification status
+- **Implemented in code:** all of the above.
+- **Passed automated tests:** 265/265 (local build).
+- **Passed manual testing:** visual review of hero, plans, menu, drawer and payment panels in screenshots at 320–1440 px.
+- **Verified on the deployed website:** **No.** Live page fetched: older build still deployed.
+- **Pending external:** Razorpay account/keys/webhook, GA4 ID, FSSAI confirmation, real photos, deploy.
