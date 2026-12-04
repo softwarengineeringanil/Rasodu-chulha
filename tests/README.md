@@ -54,3 +54,6 @@ Update `data-price` in `index.html`, `pricePaise` in `payments/worker/src/catalo
 
 ## CI
 `.github/workflows/tests.yml` runs `npm ci`, installs Chromium and runs `npm test` on every push/PR. It has not been run on GitHub yet (it only runs after you push), so treat it as unverified until the first green run.
+
+## Photography tests
+`tests/e2e/photography.spec.js` runs against the real site (:4173, coverage report) and a generated fixture site (:4174, built by `tests/support/build-photo-fixture.js` in global setup, with a synthetic image for every dish). `REQUIRE_ALL_PHOTOS=1` makes missing real photos a failure. Workflow for adding photos: see `docs/PHOTOGRAPHY.md`.

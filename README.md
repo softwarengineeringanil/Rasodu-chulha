@@ -82,3 +82,6 @@ The enquiry-only catalogue (Maggi & Indo-Chinese, Paratha & Curd, paratha add-on
     python3 tools/build_menu.py
 
 from the repo root. It rewrites the marked blocks in `index.html` (cards, WhatsApp enquiry links, JSON-LD) as plain static HTML, so nothing needs building on GitHub Pages and the menu works without JavaScript. Old/historical prices are deliberately not stored. A dish only gets a price and Add to Cart once the kitchen confirms the current price: then add it as a cart-enabled card in `index.html` (`data-product`, `data-id`, `data-name`, `data-price`), like `royal-thali`.
+
+## Menu photography
+Every dish has a slot at `assets/images/menu/<id>.webp` (4:3). Add photos with `tools/prep_photos.py`, then `tools/build_menu.py`. See `docs/PHOTOGRAPHY.md`.

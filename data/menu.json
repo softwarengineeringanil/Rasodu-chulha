@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for the enquiry-only catalogue (the Dal Baati Royal Thali is the only cart-enabled product and lives in index.html as data-product / data-id / data-price). Edit here, then run: python3 tools/build_menu.py. price is null and priceStatus is 'enquiry' until the owner confirms a CURRENT price. Historical prices from the old site are deliberately NOT stored. 'image' is an optional path under assets/img/; with none, the card is text-led.",
+  "_note": "Single source of truth for the catalogue (the Dal Baati Royal Thali is the only cart-enabled product: its price lives in index.html as data-product / data-id / data-price and in payments/worker/src/catalog.js). Edit here, then run: python3 tools/build_menu.py. price is null and priceStatus is 'enquiry' until the owner confirms a CURRENT price. Historical prices are deliberately NOT stored. PHOTOS: every entry maps to ONE unique file under assets/images/menu/<id>.webp (4:3, see docs/PHOTOGRAPHY.md). A card shows its photo only when that file exists, so nothing 404s while photos are pending. 'photo' is one of: pending | authentic (real Rasodu Chulha photo) | illustrative (AI-generated/stock, shown with an 'Illustrative image' label) | owner-to-confirm (existing image whose origin is not verified).",
   "whatsapp": "916355538898",
   "categories": [
     {
@@ -18,7 +18,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/classic-masala-maggi.webp",
+          "alt": "Classic Masala Maggi",
+          "photo": "pending"
         },
         {
           "id": "veggie-masala-maggi",
@@ -30,7 +32,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/veggie-masala-maggi.webp",
+          "alt": "Veggie Masala Maggi",
+          "photo": "pending"
         },
         {
           "id": "korean-fire-maggi",
@@ -42,7 +46,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/korean-fire-maggi.webp",
+          "alt": "Korean Fire Maggi",
+          "photo": "pending"
         },
         {
           "id": "desi-chilli-paneer",
@@ -54,7 +60,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/desi-chilli-paneer.webp",
+          "alt": "Desi Chilli Paneer",
+          "photo": "pending"
         },
         {
           "id": "chilli-mushroom-magic",
@@ -66,7 +74,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/chilli-mushroom-magic.webp",
+          "alt": "Chilli Mushroom Magic",
+          "photo": "pending"
         },
         {
           "id": "crispy-soya-chilli",
@@ -78,7 +88,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/crispy-soya-chilli.webp",
+          "alt": "Crispy Soya Chilli",
+          "photo": "pending"
         },
         {
           "id": "soya-seekh-kebabs",
@@ -90,7 +102,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/soya-seekh-kebabs.webp",
+          "alt": "Soya Seekh Kebabs",
+          "photo": "pending"
         },
         {
           "id": "dry-manchurian-bites",
@@ -102,7 +116,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/dry-manchurian-bites.webp",
+          "alt": "Dry Manchurian Bites",
+          "photo": "pending"
         },
         {
           "id": "manchurian-gravy-delight",
@@ -114,7 +130,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/manchurian-gravy-delight.webp",
+          "alt": "Manchurian Gravy Delight",
+          "photo": "pending"
         },
         {
           "id": "gobi-manchurian-crunch",
@@ -126,7 +144,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/gobi-manchurian-crunch.webp",
+          "alt": "Gobi Manchurian Crunch",
+          "photo": "pending"
         },
         {
           "id": "paneer-manchurian",
@@ -138,7 +158,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/paneer-manchurian.webp",
+          "alt": "Paneer Manchurian",
+          "photo": "pending"
         },
         {
           "id": "crispy-corn-crunch",
@@ -150,7 +172,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/crispy-corn-crunch.webp",
+          "alt": "Crispy Corn Crunch",
+          "photo": "pending"
         },
         {
           "id": "classic-veg-fried-rice",
@@ -162,7 +186,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/classic-veg-fried-rice.webp",
+          "alt": "Classic Veg Fried Rice",
+          "photo": "pending"
         },
         {
           "id": "schezwan-fire-fried-rice",
@@ -174,7 +200,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/schezwan-fire-fried-rice.webp",
+          "alt": "Schezwan Fire Fried Rice",
+          "photo": "pending"
         },
         {
           "id": "bharwa-mirchi-pakoda",
@@ -186,7 +214,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/bharwa-mirchi-pakoda.webp",
+          "alt": "Bharwa Mirchi Pakoda",
+          "photo": "pending"
         },
         {
           "id": "paneer-pakoda",
@@ -198,7 +228,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/paneer-pakoda.webp",
+          "alt": "Paneer Pakoda",
+          "photo": "pending"
         },
         {
           "id": "bharwa-bread-pakoda",
@@ -210,7 +242,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/bharwa-bread-pakoda.webp",
+          "alt": "Bharwa Bread Pakoda",
+          "photo": "pending"
         }
       ]
     },
@@ -230,7 +264,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/amritsari-aloo-paratha.webp",
+          "alt": "Amritsari Aloo Paratha",
+          "photo": "pending"
         },
         {
           "id": "royal-paneer-paratha",
@@ -242,7 +278,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/royal-paneer-paratha.webp",
+          "alt": "Royal Paneer Paratha",
+          "photo": "pending"
         },
         {
           "id": "masaledar-gobi-paratha",
@@ -254,7 +292,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/masaledar-gobi-paratha.webp",
+          "alt": "Masaledar Gobi Paratha",
+          "photo": "pending"
         },
         {
           "id": "garden-fresh-mix-veg-paratha",
@@ -266,7 +306,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/garden-fresh-mix-veg-paratha.webp",
+          "alt": "Garden Fresh Mix Veg Paratha",
+          "photo": "pending"
         },
         {
           "id": "methi-thepla",
@@ -278,7 +320,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/methi-thepla.webp",
+          "alt": "Methi Thepla",
+          "photo": "pending"
         }
       ],
       "addons_title": "Paratha add-ons",
@@ -292,7 +336,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": true,
-          "image": null
+          "image": "assets/images/menu/extra-onion.webp",
+          "alt": "Extra Onion",
+          "photo": "pending"
         },
         {
           "id": "cheese",
@@ -303,7 +349,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": true,
-          "image": null
+          "image": "assets/images/menu/cheese.webp",
+          "alt": "Cheese",
+          "photo": "pending"
         },
         {
           "id": "garlic-chutney",
@@ -314,7 +362,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": true,
-          "image": null
+          "image": "assets/images/menu/garlic-chutney.webp",
+          "alt": "Garlic Chutney",
+          "photo": "pending"
         }
       ]
     },
@@ -334,7 +384,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/dum-aloo-royal.webp",
+          "alt": "Dum Aloo Royal",
+          "photo": "pending"
         },
         {
           "id": "paneer-lababdar-delight",
@@ -346,7 +398,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/paneer-lababdar-delight.webp",
+          "alt": "Paneer Lababdar Delight",
+          "photo": "pending"
         },
         {
           "id": "paneer-do-pyaza",
@@ -358,7 +412,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/paneer-do-pyaza.webp",
+          "alt": "Paneer Do Pyaza",
+          "photo": "pending"
         },
         {
           "id": "matar-paneer-gharwala",
@@ -370,7 +426,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/matar-paneer-gharwala.webp",
+          "alt": "Matar Paneer Gharwala",
+          "photo": "pending"
         },
         {
           "id": "matar-mushroom-masala",
@@ -382,7 +440,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/matar-mushroom-masala.webp",
+          "alt": "Matar Mushroom Masala",
+          "photo": "pending"
         },
         {
           "id": "methi-matar-mushroom",
@@ -394,7 +454,9 @@
           "availability": "ask",
           "order": "whatsapp-enquiry",
           "addon": false,
-          "image": null
+          "image": "assets/images/menu/methi-matar-mushroom.webp",
+          "alt": "Methi Matar Mushroom",
+          "photo": "pending"
         }
       ]
     }
@@ -408,5 +470,17 @@
       "id": "trial-complete-ghar-ka-khana",
       "name": "Complete Ghar Ka Khana — One Day Trial"
     }
-  ]
+  ],
+  "signature": {
+    "id": "royal-thali",
+    "name": "Dal Baati Royal Thali",
+    "category": "rajasthani",
+    "desc": "Dal, baati, garlic chutney, pickle and salad. Churma is not included.",
+    "price": 19900,
+    "priceStatus": "confirmed",
+    "order": "cart",
+    "image": "assets/img/homemade-serving.webp",
+    "alt": "Dal Baati Royal Thali being served on a brass thali",
+    "photo": "owner-to-confirm"
+  }
 }

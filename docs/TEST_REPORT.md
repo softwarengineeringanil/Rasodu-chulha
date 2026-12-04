@@ -38,6 +38,15 @@ Test-authoring mistakes found while writing the suite (not site bugs): wrong ite
 | Purchase de-duplication removed | the "no duplicate on refresh" test failed |
 Files were restored byte-for-byte and the suites re-run green.
 
+## Menu photography run (this iteration)
+| Area | Result |
+|---|---|
+| Unit: image mapping contract (8) | 8/8 pass: unique `<id>.webp` paths, no duplicates, valid kinds, kind matches file reality |
+| Browser, real site (3) | pass: unique mapping, no 404s, thali image matches menu.json; coverage printed: **0/31 menu photos present** (pending, not faked) |
+| Browser, fixture site with synthetic images for all 31 (12 checks, incl. 4 viewport sizes) | pass: all load, each card shows its own file, alt text, 4:3 frames at 320/390/768/1440, lazy+dimensions, fallback, CLS<0.1, illustrative label, cart/search/WhatsApp unaffected |
+| Lighthouse (final build) | mobile 95/100/100/100 (LCP 2.9 s, CLS 0); desktop 100/100/100/100 |
+The fixture images are synthetic colour tiles generated at test time (`.tmp/`, never published). They prove the layout and wiring, **not** the look of real food photos.
+
 ## Failed or blocked tests
 None failed. None blocked. **Not covered by automation** (needs you or external access):
 
@@ -52,7 +61,7 @@ None failed. None blocked. **Not covered by automation** (needs you or external 
 
 ## Verification status
 - **Implemented in code:** all of the above.
-- **Passed automated tests:** 265/265 (local build).
+- **Passed automated tests:** 288/288 (local build: 47 unit, 35 Worker, 206 browser).
 - **Passed manual testing:** visual review of hero, plans, menu, drawer and payment panels in screenshots at 320–1440 px.
 - **Verified on the deployed website:** **No.** Live page fetched: older build still deployed.
 - **Pending external:** Razorpay account/keys/webhook, GA4 ID, FSSAI confirmation, real photos, deploy.

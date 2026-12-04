@@ -37,7 +37,7 @@ exports.test = base.test.extend({
   // opts: { payments: true|false (point the site at the mock Worker), cart: {items,payment}|null }
   openSite: async ({ page, api }, use) => {
     await use(async (opts = {}) => {
-      const o = Object.assign({ payments: false, cart: null, path: '/index.html' }, opts);
+      const o = Object.assign({ payments: false, cart: null, path: '/index.html', base: '' }, opts);
       await page.route('**/js/config.js', async (route) => {
         const r = await route.fetch(); let t = await r.text();
         if (o.payments) t = t.replace("paymentApi: ''", "paymentApi: '" + API + "'");
@@ -52,13 +52,14 @@ exports.test = base.test.extend({
         window.open = function (u) { window.__opened.push(String(u)); return { opener: null }; };
         if (cart && !localStorage.getItem('__seeded')) { localStorage.setItem('__seeded', '1'); localStorage.setItem('rc_cart_v1', JSON.stringify(cart)); }
       }, o.cart);
-      await page.goto(o.path);
+      await page.goto(o.base + o.path);
       return page;
     });
   }
 });
 exports.expect = base.expect;
 exports.API = API;
+exports.PHOTO_SITE = 'http://localhost:4174';
 
 const CART1 = { items: [{ id: 'royal-thali', qty: 1 }], payment: 'online' };
 exports.cartOf = (qty, payment = 'online') => ({ items: [{ id: 'royal-thali', qty }], payment });

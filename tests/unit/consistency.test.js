@@ -22,7 +22,9 @@ test('data/menu.json lists the 32-entry catalogue (29 dishes + 3 add-ons) with n
   const text = JSON.stringify(menu);
   const missing = ALL_NAMES.filter((n) => n !== 'Dal Baati Royal Thali' && !text.includes(n));
   assert.deepEqual(missing, []);
-  assert.ok(!/"price"\s*:\s*[1-9]/.test(text), 'menu.json must not carry prices for enquiry-only dishes');
+  const cats = JSON.stringify(menu.categories);   // the signature thali (19900 paise) is the only priced entry and lives outside categories
+  assert.ok(!/"price"\s*:\s*[1-9]/.test(cats), 'menu.json must not carry prices for enquiry-only dishes');
+  assert.equal(menu.signature.price, 19900);
 });
 test('no obsolete offers or historical prices anywhere in the published site files', () => {
   const files = ['index.html', 'privacy.html', 'js/app.js', 'js/core.js', 'js/pay.js', 'js/config.js', 'css/styles.css', 'data/menu.json', 'sitemap.xml'];

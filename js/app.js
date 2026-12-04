@@ -485,6 +485,17 @@
     }
   });
 
+  /* A menu photo that fails to load is removed so the card falls back to its normal text layout. */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var frame = img.closest('.item__photo, .addon__photo');
+    if (!frame) return;
+    var host = frame.closest('.item, .addon');
+    frame.remove();
+    if (host) host.classList.remove('item--photo', 'addon--photo');
+  }, true);
+
   /* Small API for js/pay.js (secure online payment). Nothing here can mark an order as paid. */
   window.RC_APP = {
     $: $, rupee: rupee, track: track, gaItems: gaItems, waUrl: waUrl, totals: totals, sync: paySync,

@@ -7,6 +7,8 @@ exclude:
   - docs
   - node_modules
   - test-results
+  - .tmp
+  - photos-inbox
   - playwright-report
   - package.json
   - package-lock.json

@@ -5,7 +5,11 @@ Output is plain HTML, so the menu works without JavaScript and without any build
 import json, re, html
 from urllib.parse import quote
 
-root = __import__('pathlib').Path(__file__).resolve().parent.parent
+import argparse, pathlib
+ap = argparse.ArgumentParser(description='Regenerate the menu block in index.html from data/menu.json')
+ap.add_argument('--root', default=str(pathlib.Path(__file__).resolve().parent.parent), help='site root (default: this repository); tests build a copy with fixture photos')
+root = pathlib.Path(ap.parse_args().root).resolve()
+CANON = 'https://anilmakhija.github.io/Rasodu-chulha/'
 data = json.loads((root / 'data/menu.json').read_text(encoding='utf-8'))
 WA = data['whatsapp']
 E = html.escape
@@ -20,11 +24,27 @@ def price_label(it):
         'Priced/orderable items belong in the cart-enabled card in index.html, not in the enquiry data'
     return 'Price on enquiry'
 
+def has_photo(it):
+    # A photo is rendered only when its file exists, so pending photos never produce 404s.
+    return bool(it.get('image')) and (root / it['image']).is_file()
+
+def photo(it):
+    if not has_photo(it): return ''
+    stem = it['image'].rsplit('.', 1)[0]
+    small = root / f'{stem}-480.webp'
+    srcset = f' srcset="{E(stem)}-480.webp 480w, {E(it["image"])} 800w" sizes="(min-width:1000px) 320px, (min-width:640px) 46vw, 104px"' if small.is_file() else ''
+    kind = it.get('photo', 'authentic')
+    return (f'<div class="item__photo" data-kind="{E(kind)}"><img src="{E(it["image"])}"{srcset} alt="{E(it.get("alt", it["name"]))}" '
+            f'width="800" height="600" loading="lazy" decoding="async"></div>')
+
+def addon_thumb(it):
+    if not has_photo(it): return ''
+    return (f'<span class="addon__photo" data-kind="{E(it.get("photo", "authentic"))}"><img src="{E(it["image"])}" alt="" '
+            f'width="800" height="600" loading="lazy" decoding="async"></span>')
+
 def card(it):
-    img = ''
-    if it.get('image'):
-        img = f'<img class="item__img" src="assets/img/{E(it["image"])}" alt="{E(it.get("alt", it["name"]))}" width="96" height="96" loading="lazy" decoding="async">'
-    return f'''        <article class="item{" item--img" if img else ""}" id="p-{it["id"]}">
+    img = photo(it)
+    return f'''        <article class="item{" item--photo" if img else ""}" id="p-{it["id"]}">
           {img}<h4>{E(it["name"])}</h4>
           <p class="item__desc">{E(it["desc"])}</p>
           <div class="item__foot">
@@ -37,7 +57,7 @@ def card(it):
 def addons_category():
     allx = [(c, x) for c in data['categories'] for x in c.get('addons', [])]
     chips = ''.join(
-        f'          <a class="addon" href="{wa(enquiry_msg(x["name"], True))}" target="_blank" rel="noopener noreferrer" data-track="menu_enquiry_click" data-label="{x["id"]}" aria-label="Ask on WhatsApp about {E(x["name"])}, a paratha add-on">{E(x["name"])}</a>\n'
+        f'          <a class="addon{" addon--photo" if has_photo(x) else ""}" href="{wa(enquiry_msg(x["name"], True))}" target="_blank" rel="noopener noreferrer" data-track="menu_enquiry_click" data-label="{x["id"]}" aria-label="Ask on WhatsApp about {E(x["name"])}, a paratha add-on">{addon_thumb(x)}<span>{E(x["name"])}</span></a>\n'
         for c, x in allx)
     return f'''    <div class="menu-cat" id="cat-addons">
       <div class="menu-cat__head"><h3>Add-ons</h3><span class="menu-cat__count">{len(allx)} extras &middot; price on enquiry</span></div>
@@ -93,7 +113,7 @@ secs = [x for x in ld['hasMenu']['hasMenuSection'] if x['name'] not in gen]
 new = []
 for c in data['categories']:
     new.append({'@type': 'MenuSection', 'name': c['title'],
-                'hasMenuItem': [{'@type': 'MenuItem', 'name': i['name'], 'description': i['desc']} for i in c['items']]})
+                'hasMenuItem': [dict({'@type': 'MenuItem', 'name': i['name'], 'description': i['desc']}, **({'image': CANON + i['image']} if has_photo(i) else {})) for i in c['items']]})
 addon_items = [{'@type': 'MenuItem', 'name': a['name']} for c in data['categories'] for a in c.get('addons', [])]
 if addon_items:
     new.append({'@type': 'MenuSection', 'name': 'Add-ons', 'hasMenuItem': addon_items})
