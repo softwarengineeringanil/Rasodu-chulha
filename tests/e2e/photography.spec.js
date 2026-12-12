@@ -11,8 +11,6 @@ const ROOT = path.resolve(__dirname, '../..');
 const menu = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/menu.json'), 'utf8'));
 const entries = [].concat(...menu.categories.map((c) => c.items.concat(c.addons || [])));
 const open = (openSite, o = {}) => openSite(Object.assign({ base: PHOTO_SITE }, o));
-const card = (page, id) => page.locator(`#p-${id}, .addon[data-id="${id}"], [data-menu-id="${id}"]`).first();
-const photoFrames = (page) => page.locator('.item__photo, .addon__photo');
 
 test.describe('Photography - real site coverage', () => {
   test('P01 every dish maps to a unique, correctly named image (real menu.json)', () => {
@@ -29,14 +27,14 @@ test.describe('Photography - real site coverage', () => {
     await helpers.scrollAll(page);
     expect(missing).toEqual([]);
     const present = entries.filter((e) => fs.existsSync(path.join(ROOT, e.image)));
-    await expect(page.locator('.item__photo img, .addon__photo img')).toHaveCount(present.length);
+    await expect(page.locator('.item__photo img')).toHaveCount(present.length);
     await expect(page.locator('.product img').first()).toHaveAttribute('src', menu.signature.image);
   });
 
   test('P02b real images: every present photo decodes, is a 4:5 frame, is labelled illustrative, and the thali shows its own file', async ({ openSite }) => {
     const page = await openSite();
     await helpers.scrollAll(page);
-    const bad = await page.$$eval('.item__photo img, .addon__photo img, .product__img img', (a) => a.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
+    const bad = await page.$$eval('.item__photo img, .product__img img', (a) => a.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
     expect(bad).toEqual([]);
     const present = entries.filter((e) => fs.existsSync(path.join(ROOT, e.image)));
     const kinds = await page.$$eval('.item__photo', (a) => a.map((f) => f.dataset.kind));
@@ -58,12 +56,12 @@ test.describe('Photography - fixture site (all 31 dishes with photos)', () => {
   test('P04 all dishes render a loaded image, each its own file (correct mapping, no duplicates)', async ({ openSite }) => {
     const page = await open(openSite);
     await helpers.scrollAll(page);
-    const srcs = await page.$$eval('.item__photo img, .addon__photo img', (a) => a.map((i) => i.getAttribute('src')));
+    const srcs = await page.$$eval('.item__photo img', (a) => a.map((i) => i.getAttribute('src')));
     expect(srcs.length).toBe(31);
     expect(new Set(srcs).size).toBe(31);
     for (const e of entries) expect(srcs).toContain(e.image);
     // every image actually decoded
-    const bad = await page.$$eval('.item__photo img, .addon__photo img', (a) => a.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
+    const bad = await page.$$eval('.item__photo img', (a) => a.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
     expect(bad).toEqual([]);
   });
 
@@ -82,14 +80,11 @@ test.describe('Photography - fixture site (all 31 dishes with photos)', () => {
     }
   });
 
-  test('P06 every image has meaningful alt text (add-on thumbnails are decorative; their link carries the name)', async ({ openSite }) => {
+  test('P06 every image has meaningful alt text (add-on cards included)', async ({ openSite }) => {
     const page = await open(openSite);
     const alts = await page.$$eval('.item__photo img', (a) => a.map((i) => i.getAttribute('alt')));
-    expect(alts.length).toBe(28);
+    expect(alts.length).toBe(31);
     for (const a of alts) expect((a || '').trim().length).toBeGreaterThan(2);
-    const add = await page.$$eval('.addon--photo', (a) => a.map((l) => [l.querySelector('img').getAttribute('alt'), l.getAttribute('aria-label') || l.textContent.trim()]));
-    expect(add.length).toBe(3);
-    for (const [alt, name] of add) { expect(alt).toBe(''); expect(name.length).toBeGreaterThan(3); }
   });
 
   for (const [name, vp] of [['mobile 390', { width: 390, height: 844 }], ['mobile 320', { width: 320, height: 640 }], ['tablet 768', { width: 768, height: 1024 }], ['desktop 1440', { width: 1440, height: 900 }]]) {
@@ -98,7 +93,7 @@ test.describe('Photography - fixture site (all 31 dishes with photos)', () => {
       await open(openSite);
       await helpers.scrollAll(page);
       const boxes = await page.$$eval('.item__photo', (a) => a.map((f) => { const r = f.getBoundingClientRect(); return [r.width, r.height]; }));
-      expect(boxes.length).toBe(28);
+      expect(boxes.length).toBe(31);
       for (const [w, h] of boxes) { expect(w).toBeGreaterThan(40); expect(Math.abs(w / h - 4 / 5)).toBeLessThan(0.02); }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
@@ -106,7 +101,7 @@ test.describe('Photography - fixture site (all 31 dishes with photos)', () => {
 
   test('P08 images are lazy, async-decoded and carry explicit dimensions', async ({ openSite }) => {
     const page = await open(openSite);
-    const attrs = await page.$$eval('.item__photo img, .addon__photo img', (a) => a.map((i) => [i.loading, i.decoding, i.width, i.height, i.getAttribute('width'), i.getAttribute('height')]));
+    const attrs = await page.$$eval('.item__photo img', (a) => a.map((i) => [i.loading, i.decoding, i.width, i.height, i.getAttribute('width'), i.getAttribute('height')]));
     for (const [loading, decoding, , , w, h] of attrs) { expect(loading).toBe('lazy'); expect(decoding).toBe('async'); expect(Number(w)).toBeGreaterThan(0); expect(Number(h)).toBeGreaterThan(0); }
   });
 
@@ -119,8 +114,8 @@ test.describe('Photography - fixture site (all 31 dishes with photos)', () => {
     await expect(c).toBeVisible();
     await expect(c.locator('.item__photo')).toHaveCount(0);
     await expect(c.locator('h4')).toHaveText(target.name);
-    await expect(c.locator('a[href*="wa.me"]').first()).toBeVisible();
-    await expect(page.locator('.item__photo img')).toHaveCount(27);   // the others are untouched
+    await expect(c.locator('[data-add]')).toBeVisible();
+    await expect(page.locator('.item__photo img')).toHaveCount(30);   // the others are untouched
   });
 
   test('P10 no layout shift while images load (CLS < 0.1)', async ({ openSite, page }) => {
@@ -142,9 +137,9 @@ test.describe('Photography - fixture site (all 31 dishes with photos)', () => {
     await open(openSite);
     await page.fill('#menuQ', 'paneer');
     const shown = await page.locator('.item:visible').count();
-    expect(shown).toBeGreaterThan(0); expect(shown).toBeLessThan(28);
+    expect(shown).toBeGreaterThan(0); expect(shown).toBeLessThan(31);
     await page.fill('#menuQ', '');
-    const href = await page.locator('.item a[href*="wa.me"]').first().getAttribute('href');
+    const href = await page.locator('.item a.no-js-only[href*="wa.me"]').first().getAttribute('href');
     expect(href).toContain('916355538898');
     await page.locator('.product [data-add]').click();
     await helpers.openDrawer(page);

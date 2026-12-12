@@ -47,7 +47,7 @@ test.describe('Analytics events', () => {
     await page.evaluate(() => { document.querySelectorAll('a[target=_blank]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault())); });
     await page.locator('[data-track="meal_plan_enquiry_click"]').first().click();
     await page.locator('[data-track="trial_enquiry_click"]').first().click();
-    await page.locator('[data-track="menu_enquiry_click"]').first().click();
+    await page.locator('[data-track="menu_enquiry_click"][data-label="everyday"]').first().click();
     const ev = await helpers.events(page);
     for (const n of ['meal_plan_enquiry', 'trial_enquiry', 'whatsapp_click']) expect(ev).toContain(n);
     expect(ev).not.toContain('meal_plan_enquiry_click');

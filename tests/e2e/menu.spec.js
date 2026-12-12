@@ -1,5 +1,5 @@
 const { test, expect, helpers } = require('./fixtures');
-const { MENU, ALL_NAMES } = require('../fixtures/products.js');
+const { MENU, ALL_NAMES, EXPECTED_PRICES } = require('../fixtures/products.js');
 
 const NAME_SEL = '.item h4, .product h4, .addon';
 const inCat = (id) => NAME_SEL.split(',').map((x) => `#${id} ${x.trim()}`).join(', ');   // scope EVERY alternative
@@ -68,19 +68,23 @@ test.describe('Menu', () => {
     expect(full).toMatch(/Roti\s*2/); for (const w of [/Rice/i, /Dal/i, /Sabzi/i, /salad|curd/i]) expect(full).toMatch(w);
   });
 
-  test('enquiry-only dishes show "Price on enquiry" and no fabricated price or cart button', async ({ openSite }) => {
+  test('every dish card shows its regular price and an Add to Cart control; no "Price on enquiry", strikethrough or discount', async ({ openSite }) => {
     const page = await openSite();
-    const items = await page.locator('.item').evaluateAll((els) => els.map((e) => ({ id: e.id, price: e.querySelector('.item__price')?.textContent.trim(), hasRupee: /₹\s?\d/.test(e.textContent), add: !!e.querySelector('[data-add],[data-product]') })));
-    expect(items.length).toBe(28);          // 17 + 5 + 6 enquiry cards (add-ons are separate links)
-    for (const i of items) { expect(i.price, i.id).toBe('Price on enquiry'); expect(i.hasRupee, i.id).toBe(false); expect(i.add, i.id).toBe(false); }
-    const addons = await page.locator('.addon').allInnerTexts();
-    for (const a of addons) expect(a).not.toMatch(/₹\s?\d/);
+    const items = await page.locator('.item').evaluateAll((els) => els.map((e) => ({ name: e.querySelector('h4').textContent.trim(), price: e.querySelector('.item__price')?.textContent.trim(), add: !!e.querySelector('[data-add]'), struck: !!e.querySelector('s,del,strike') })));
+    expect(items.length).toBe(31);          // 17 + 5 + 6 dishes + 3 add-ons (the thali is the signature product card)
+    for (const i of items) {
+      expect(i.price, i.name).toBe('₹' + EXPECTED_PRICES[i.name].toLocaleString('en-IN'));
+      expect(i.add, i.name).toBe(true); expect(i.struck, i.name).toBe(false);
+    }
+    const menuText = await page.locator('#menu').innerText();
+    expect(menuText).not.toMatch(/price on enquiry/i);
+    expect(menuText).not.toMatch(/% ?off|discount|opening offer|CHULHA15/i);
   });
 
-  test('only the Royal Thali can be added to the cart', async ({ openSite }) => {
+  test('every product (32) can be added to the cart', async ({ openSite }) => {
     const page = await openSite();
-    await expect(page.locator('[data-add]')).toHaveCount(1);
-    await expect(page.locator('[data-product]')).toHaveCount(1);
+    await expect(page.locator('[data-add]')).toHaveCount(32);
+    await expect(page.locator('[data-product]')).toHaveCount(32);
   });
 
   test('trial section keeps the price unconfirmed (WhatsApp enquiry only)', async ({ openSite }) => {
@@ -90,9 +94,9 @@ test.describe('Menu', () => {
     expect(t).toMatch(/WhatsApp/i);
   });
 
-  test('every enquiry link is a WhatsApp link mentioning its dish', async ({ openSite }) => {
+  test('every card has a no-JavaScript WhatsApp order link mentioning its dish', async ({ openSite }) => {
     const page = await openSite();
-    const rows = await page.locator('.item').evaluateAll((els) => els.map((e) => ({ name: e.querySelector('h4').textContent.trim(), href: e.querySelector('a[href*="wa.me"]')?.getAttribute('href') })));
+    const rows = await page.locator('.item').evaluateAll((els) => els.map((e) => ({ name: e.querySelector('h4').textContent.trim(), href: e.querySelector('a.no-js-only[href*="wa.me"]')?.getAttribute('href') })));
     for (const r of rows) {
       expect(r.href, r.name).toMatch(/^https:\/\/wa\.me\/916355538898\?text=/);
       expect(decodeURIComponent(r.href), r.name).toContain(r.name);

@@ -44,12 +44,18 @@ test.describe('Payment API (real Worker, mocked Razorpay)', () => {
     expect((await api.state()).orders[0].status).toBe('created');
   });
 
-  test('4. invalid / enquiry-only product ids are rejected and Razorpay is never called', async ({ request, api }) => {
-    for (const id of ['classic-masala-maggi', 'daily-roti-meal', 'trial', '__proto__', 'constructor', '']) {
+  test('4. invalid / non-catalogue product ids (plans, trials, unknown) are rejected and Razorpay is never called', async ({ request, api }) => {
+    for (const id of ['double-meal-plan', 'daily-roti-meal', 'classic-masala-maggi-promo', 'trial', '__proto__', 'constructor', '']) {
       const r = await create(request, { items: [{ id, qty: 1 }] });
       expect(r.status, id).toBe(400);
     }
     expect((await api.state()).razorpayCalls).toBe(0);
+  });
+
+  test('4b. a non-thali product is priced server-side (Classic Masala Maggi x2 = 16000 paise) and tampering is ignored', async ({ request }) => {
+    const r = await create(request, { items: [{ id: 'classic-masala-maggi', qty: 2, price: 1 }] });
+    expect(r.status).toBe(201);
+    expect(r.data.amount).toBe(16000);
   });
 
   test('5. invalid quantities are rejected', async ({ request, api }) => {

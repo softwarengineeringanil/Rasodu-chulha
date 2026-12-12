@@ -10,6 +10,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p === '/__health') { res.writeHead(200); return res.end('ok'); }   // readiness probe: the photo-fixture root is built by Playwright's globalSetup AFTER the servers start
   if (p.endsWith('/')) p += 'index.html';
   const file = path.join(root, p);
   if (!file.startsWith(root) || /node_modules|\/\.git\//.test(file)) { res.writeHead(403); return res.end(); }

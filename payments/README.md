@@ -10,11 +10,11 @@ Browser ──POST /api/payments/verify (signature)──▶ Worker ──fetch 
 Razorpay ──POST /api/razorpay/webhook (signed)───▶ Worker                                ⇒ paid (independent)
 ```
 
-Only **Dal Baati Royal Thali** can be paid online. Cash on Delivery (₹30 once per order) stays on the WhatsApp flow. Monthly plans, trials and all "price on enquiry" dishes cannot be checked out online (they are not in the Worker catalogue).
+All 32 menu products (the thali, dishes and paratha add-ons) have confirmed regular prices and can be paid online; the server prices every order from `payments/worker/src/catalog.js`, which is **generated** from `data/menu.json` by `python3 tools/build_menu.py` (never edit it by hand). Cash on Delivery (₹30 once per order) stays on the WhatsApp flow. Monthly plans, one-day trials and the double meal plan are not payable here: they remain WhatsApp enquiries.
 
 ## 1. Razorpay account (you must do this)
 1. Sign up at <https://razorpay.com> with the business details.
-2. Complete **KYC / activation** (business type, PAN, bank account, website URL `https://anilmakhija.github.io/Rasodu-chulha/`, and the privacy/contact pages). Live payments need Razorpay's approval; **test mode works immediately**.
+2. Complete **KYC / activation** (business type, PAN, bank account, website URL `https://softwarengineeringanil.github.io/Rasodu-chulha/`, and the privacy/contact pages). Live payments need Razorpay's approval; **test mode works immediately**.
 3. Dashboard → **Settings → Payment Methods**: enable the methods you want (UPI, cards, netbanking, wallets). Razorpay shows only enabled methods. Then edit `onlineMethodsLabel` in `js/config.js` so the label on the site lists only what is enabled.
 4. Dashboard → **Settings → Payment Capture**: set **automatic capture** (the Worker also captures an "authorized" payment as a safety net).
 5. Switch the dashboard to **Test Mode**, then **Settings → API Keys → Generate Test Key**. Copy the **Key Id** (`rzp_test_…`) and **Key Secret** (shown once).
@@ -71,7 +71,7 @@ Orders are stored in Cloudflare KV: paid for 400 days, unpaid for 30 days, webho
 `cd payments/worker && npm test` runs 35 tests with a fake KV and a mocked Razorpay API (pricing, tampering, signatures, webhooks, idempotency, CORS, rate limit, config guards, logging, catalogue ↔ website price match).
 
 ## Changing a price
-Update `data-price` for the product in `index.html` **and** `pricePaise` in `payments/worker/src/catalog.js`, then redeploy. The test suite fails if the two disagree.
+Edit the price (in paise) in `data/menu.json`, run `python3 tools/build_menu.py` (it regenerates the menu cards and the Worker catalogue together), update `tests/fixtures/products.js`, then redeploy the Worker. The test suite fails if any of them disagree.
 
 ## Known limits
 - Cloudflare KV is not atomic, so rate limiting and duplicate-click protection are best-effort. For high volume use Durable Objects/D1 and a Cloudflare WAF rule.

@@ -1,9 +1,10 @@
 const { test, expect, helpers } = require('./fixtures');
 const fs = require('node:fs');
 const path = require('node:path');
+const { EXPECTED_PRICES } = require('../fixtures/products.js');
 
 const ROOT = path.join(__dirname, '../..');
-const CANON = 'https://anilmakhija.github.io/Rasodu-chulha/';
+const CANON = 'https://softwarengineeringanil.github.io/Rasodu-chulha/';
 
 test.describe('SEO', () => {
   test('page title exists and names the business', async ({ openSite }) => {
@@ -24,7 +25,7 @@ test.describe('SEO', () => {
   test('Open Graph and Twitter metadata exist; titles carry the confirmed tagline, not an old one', async ({ openSite }) => {
     const page = await openSite();
     for (const p of ['og:title', 'og:description', 'og:image', 'og:type', 'og:url']) await expect(page.locator(`meta[property="${p}"]`)).toHaveCount(1);
-    expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toMatch(/^https:\/\/anilmakhija\.github\.io\/Rasodu-chulha\/assets\//);
+    expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toMatch(/^https:\/\/softwarengineeringanil\.github\.io\/Rasodu-chulha\/assets\//);
     expect(await page.locator('meta[property="og:title"]').getAttribute('content')).toContain('Har bite mein ghar ka pyaar');
     expect(await page.content()).not.toContain('Ghar Jaisa Swad');
   });
@@ -39,7 +40,7 @@ test.describe('SEO', () => {
   });
   test('robots.txt is reachable, allows crawling and points to the sitemap', async ({ request }) => {
     const r = await request.get('/robots.txt'); expect(r.status()).toBe(200);
-    const t = await r.text(); expect(t).toMatch(/Sitemap:\s*https:\/\/anilmakhija\.github\.io\/Rasodu-chulha\/sitemap\.xml/); expect(t).not.toMatch(/Disallow:\s*\/\s*$/m);
+    const t = await r.text(); expect(t).toMatch(/Sitemap:\s*https:\/\/softwarengineeringanil\.github\.io\/Rasodu-chulha\/sitemap\.xml/); expect(t).not.toMatch(/Disallow:\s*\/\s*$/m);
   });
   test('structured data: valid JSON-LD for the local business with no fabricated ratings or reviews', async ({ openSite }) => {
     const page = await openSite();
@@ -54,11 +55,19 @@ test.describe('SEO', () => {
     const items = JSON.stringify(all).match(/"@type":"MenuItem"/g) || [];
     expect(items.length).toBeGreaterThanOrEqual(30);
   });
-  test('structured data prices only the Royal Thali (confirmed) — never enquiry-only dishes', async ({ openSite }) => {
+  test('structured data: every menu offer equals the confirmed regular price; no promotional or plan-double prices', async ({ openSite }) => {
     const page = await openSite();
-    const text = (await page.locator('script[type="application/ld+json"]').allTextContents()).join('');
-    const prices = [...text.matchAll(/"price"\s*:\s*"?(\d+)/g)].map((m) => m[1]);
-    for (const p of prices) expect(['199', '229', '3700', '4800']).toContain(p);
+    const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    const text = JSON.stringify(blocks);
+    const prices = [...text.matchAll(/"price":"?(\d+)/g)].map((m) => m[1]);
+    const allowed = new Set([...Object.values(EXPECTED_PRICES).map(String), '229', '3700', '4800']);
+    for (const p of prices) expect(allowed.has(p), p).toBe(true);
+    const items = [];
+    (function walk(o) { if (o && typeof o === 'object') { if (o['@type'] === 'MenuItem') items.push(o); Object.values(o).forEach(walk); } })(blocks);
+    const priced = items.filter((i) => i.offers && i.name in EXPECTED_PRICES);   // the two monthly plans carry their own (confirmed) offers
+    expect(priced.length).toBe(32);
+    for (const i of priced) expect(String(EXPECTED_PRICES[i.name]), i.name).toBe(i.offers.price);
+    expect(text).not.toMatch(/"price":"?(7200|8200|4200)\b/);
   });
   test('html lang and viewport are set', async ({ openSite }) => {
     const page = await openSite();

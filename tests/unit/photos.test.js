@@ -24,11 +24,11 @@ test('ids are unique and kebab-case', () => {
   assert.equal(new Set(ids).size, ids.length);
   for (const id of ids) assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
 });
-test('every entry has alt text, a valid photo kind and an honest enquiry/price status', () => {
+test('every entry has alt text, a valid photo kind and a confirmed price', () => {
   for (const e of entries) {
     assert.ok(e.alt && e.alt.length >= 3, e.id + ' alt');
     assert.ok(KINDS.includes(e.photo), e.id + ' photo kind');
-    assert.equal(e.price, null, e.id + ' must stay price-on-enquiry');
+    assert.ok(Number.isInteger(e.price) && e.price > 0 && e.price % 100 === 0, e.id + ' must carry a confirmed price (paise)');
   }
 });
 test('photo kind matches reality: authentic/illustrative need a file; pending must not claim one', () => {

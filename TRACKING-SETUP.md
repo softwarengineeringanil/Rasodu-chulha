@@ -1,5 +1,7 @@
 # Live order & rider tracking: what it needs
 
+> Status note: this is a future plan. `liveTrackingEnabled` no longer exists in the code; the site is static, the order flow is WhatsApp, and online payments are handled separately by `payments/worker` (not yet deployed). Nothing here is live.
+
 The website itself is static. Order tracking and live rider location cannot run
 in the browser alone. They need a backend that enforces access rules. Nothing
 in `index.html` shows tracking today: `CONFIG.liveTrackingEnabled` is `false`

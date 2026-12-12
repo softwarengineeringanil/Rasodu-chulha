@@ -61,7 +61,7 @@ None failed. None blocked. **Not covered by automation** (needs you or external 
 
 ## Verification status
 - **Implemented in code:** all of the above.
-- **Passed automated tests:** 290/290 (local build: 49 unit, 35 Worker, 206 browser).
+- **Passed automated tests:** 334/334 (local build: 55 unit, 36 Worker, 243 browser).
 - **Passed manual testing:** visual review of hero, plans, menu, drawer and payment panels in screenshots at 320–1440 px.
 - **Verified on the deployed website:** **No.** Live page fetched: older build still deployed.
 - **Pending external:** Razorpay account/keys/webhook, GA4 ID, FSSAI confirmation, real photos, deploy.
@@ -69,3 +69,12 @@ None failed. None blocked. **Not covered by automation** (needs you or external 
 
 ## Supplied-image integration run
 10-width sweep (320-1440) on the real site: 0 horizontal overflow, 31 images each, 0 broken, every frame exactly 4:5, 0 console errors, 0 failed local requests. Lighthouse mobile 95/100/100/100 (LCP 2.9 s, CLS 0, 621 KB), desktop 100/100/100/100. The image-weight test was changed from 'assets under 1 MB' to 'each menu photo under 80 KB, assets under 4 MB' because the photos are lazy-loaded.
+
+
+## Price correction run
+Regular prices for all 32 products were applied from the owner's list (typed independently into `tests/fixtures/products.js`, not read from the site) and every product is now cart-orderable. Executed: unit (55/55), Worker (36/36, incl. all 32 products priced server-side), browser (243/243, incl. `prices.spec.js`: each product through card -> cart -> online/COD totals, a mixed cart with quantity change/removal/refresh/payment switch/WhatsApp message amounts, and all 32 in one cart). 10-width sweep 320-1440: no overflow, no broken images, 0 console errors, 0 failed local requests. Lighthouse: mobile 94/100/100/100 (LCP 3.1 s, CLS 0), desktop 100/100/100/100.
+Not verified: the printed flyer itself (the photograph was not attached, so prices come from the owner's message tables); the live site; real Razorpay.
+
+
+## Official-URL / deployment-prep run (5 Dec 2026)
+All absolute URLs now use https://softwarengineeringanil.github.io/Rasodu-chulha/ (canonical, og:url/image, twitter:image, JSON-LD, sitemap, robots, Worker CORS origin). Executed locally: unit 57/57 (incl. an old-URL scan and a build-fails-on-missing-image check), Worker 36/36, browser 243/243 = 336/336. NOT done: publishing (no GitHub access from this session), live-site verification, live Lighthouse, deployed payment server.

@@ -26,7 +26,7 @@ test('invalid product quantity fails checkout', () => {
 });
 test('enquiry-only product cannot enter checkout (not in catalogue, or no confirmed price)', () => {
   for (const cat of [CATALOGUE, WITH_UNPRICED]) {
-    const r = core.validateCheckout({ items: [{ id: 'classic-masala-maggi', qty: 1 }], payment: 'online', customer: customer() }, cat);
+    const r = core.validateCheckout({ items: [{ id: 'trial-roti-meal', qty: 1 }], payment: 'online', customer: customer() }, cat);
     assert.equal(r.ok, false);
     assert.equal(r.pricing.totalPaise, 0);
   }

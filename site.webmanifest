@@ -1,11 +1,15 @@
 {
   "name": "Rasodu Chulha",
   "short_name": "Rasodu Chulha",
-  "description": "Ghar Jaisa Swad, Dil Se Bana",
+  "description": "Homemade Rajasthani & Indian food in Whitefield, Bengaluru. Har bite mein ghar ka pyaar.",
   "start_url": "./",
   "scope": "./",
   "display": "browser",
-  "theme_color": "#F8F2E7",
-  "background_color": "#F8F2E7",
-  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "theme_color": "#F6E9D5",
+  "background_color": "#F6E9D5",
+  "icons": [
+    { "src": "assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }

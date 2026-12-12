@@ -7,7 +7,7 @@ compatibility_date = "2025-01-01"
 # Non-secret settings
 [vars]
 ENVIRONMENT = "test"                                   # "test" (rzp_test_ keys only) or "production" (rzp_live_ keys only)
-ALLOWED_ORIGINS = "https://anilmakhija.github.io"     # comma-separated browser origins allowed to call the API
+ALLOWED_ORIGINS = "https://softwarengineeringanil.github.io"     # comma-separated browser origins allowed to call the API
 
 # Order records. Create with:  wrangler kv namespace create ORDERS   then paste the id below.
 [[kv_namespaces]]

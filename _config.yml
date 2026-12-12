@@ -10,10 +10,17 @@ exclude:
   - .tmp
   - photos-inbox
   - photos-source
+  - docs
   - playwright-report
   - package.json
   - package-lock.json
   - playwright.config.js
   - README.md
   - AUDIT-REPORT.md
+  - DEPLOY-CHECKLIST.md
+  - TRACKING-SETUP.md
+  - set-domain.py
+  - coverage
+  - .env
+  - .dev.vars
   - .github

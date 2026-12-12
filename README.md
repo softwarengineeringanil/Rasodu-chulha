@@ -2,7 +2,7 @@
 
 Static HTML/CSS/JS site for GitHub Pages. No build step, no dependencies.
 
-Live: https://anilmakhija.github.io/Rasodu-chulha/
+Live (official URL): https://softwarengineeringanil.github.io/Rasodu-chulha/
 
 ## Structure
 ```
@@ -31,7 +31,7 @@ All asset paths are relative, so the site works from the `/Rasodu-chulha/` proje
 There are no promotions or discount codes in the code. Do not add any without the business's approval.
 
 ## Prices to keep consistent
-Dal Baati Royal Thali ₹199 online / ₹229 COD (card in `index.html` uses `data-price="199"`; the ₹30 COD charge comes from config).
+Dal Baati Royal Thali ₹199 online / ₹229 COD (₹30 COD charge once per order, from `js/config.js`). Double Meal Plans are not published until the owner confirms their prices.
 Daily Roti Meal ₹3,700/month and Complete Ghar Ka Khana ₹4,800/month appear in the Plans section, the WhatsApp enquiry links and the JSON-LD block in `<head>`. Update all three together.
 
 ## Add a product
@@ -64,12 +64,11 @@ Secure online payment lives in `payments/` (Cloudflare Worker) and `js/pay.js`. 
 Set `gaMeasurementId` in `js/config.js` (empty = nothing is loaded or sent). Events: `view_item_list`, `view_item`, `select_item`, `add_to_cart`, `remove_from_cart`, `view_cart`, `begin_checkout`, `add_payment_info` (`payment_type` online/cod), `purchase` (only after the payments service confirms payment, once per order reference), `payment_failed`, `whatsapp_click` (`source`), `meal_plan_enquiry`, `trial_enquiry`, plus `cod_order_requested` (a COD order *request*, deliberately not a purchase). No name, phone or address is ever sent.
 
 ## Production address
+The official website URL is **https://softwarengineeringanil.github.io/Rasodu-chulha/** (owner decision, 5 Dec 2026). Canonical link, Open Graph, Twitter image, JSON-LD, sitemap and robots.txt all use it, and a test fails if any file mentions the old `anilmakhija.github.io` address. No `CNAME` file is used. The site is published by the single Jekyll Pages workflow (`.github/workflows/jekyll-gh-pages.yml`); the repository must live under the `softwarengineeringanil` account for that URL to serve it. Do not use the old URL as canonical.
 
-Verified: the site is served from `https://anilmakhija.github.io/Rasodu-chulha/` (GitHub user `AnilMakhija`). Canonical URL, Open Graph, Twitter image, JSON-LD, sitemap and robots.txt all use that address. No `CNAME` file is used.
+If the address ever changes, update every absolute URL with:
 
-If the repository ever moves to another account, change every absolute URL with:
-
-    sed -i 's#anilmakhija.github.io#NEWUSER.github.io#g' index.html privacy.html sitemap.xml robots.txt README.md
+    sed -i 's#softwarengineeringanil.github.io#NEWUSER.github.io#g' index.html privacy.html sitemap.xml robots.txt README.md tools/build_menu.py
 
 ## Photos still needed
 
@@ -77,11 +76,11 @@ The existing photos show Dal Baati, dal, salad, chutney and the chulha. There is
 
 ## Editing the menu
 
-The enquiry-only catalogue (Maggi & Indo-Chinese, Paratha & Curd, paratha add-ons, Sabzi Specials) and the two one-day trial options live in `data/menu.json`. After editing it, run
+The whole catalogue (Maggi & Indo-Chinese, Paratha & Curd, paratha add-ons, Sabzi Specials, plus the signature thali) with its **regular prices (in paise)**, and the two one-day trial options, live in `data/menu.json`. Never store promotional, crossed-out or historical prices. After editing it, run
 
     python3 tools/build_menu.py
 
-from the repo root. It rewrites the marked blocks in `index.html` (cards, WhatsApp enquiry links, JSON-LD) as plain static HTML, so nothing needs building on GitHub Pages and the menu works without JavaScript. Old/historical prices are deliberately not stored. A dish only gets a price and Add to Cart once the kitchen confirms the current price: then add it as a cart-enabled card in `index.html` (`data-product`, `data-id`, `data-name`, `data-price`), like `royal-thali`.
+from the repo root. It rewrites the marked blocks in `index.html` (cards with prices and Add to Cart, JSON-LD offers) and `payments/worker/src/catalog.js` as plain static HTML, so nothing needs building on GitHub Pages and the menu works without JavaScript. Old/historical prices are deliberately not stored. An entry with `price: null` and `priceStatus: "enquiry"` is rendered as a WhatsApp enquiry card and can never be paid for; give it a confirmed price to turn it into a cart item. The thali card in `index.html` is hand-written and the build fails if its `data-price` disagrees with `signature.price`.
 
 ## Menu photography
 Every dish has a slot at `assets/images/menu/<id>.webp` (4:3). Add photos with `tools/prep_photos.py`, then `tools/build_menu.py`. See `docs/PHOTOGRAPHY.md`.

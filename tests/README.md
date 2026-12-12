@@ -30,7 +30,8 @@ npm run test:report                  # open the HTML trace viewer data after a f
 | `tests/unit/consistency.test.js` | HTML products == Worker catalogue == fixtures; no old offers/prices; no secrets/UPI ids; canonical URL |
 | `payments/worker/test/worker.test.mjs` | Worker API tests (fake KV + mocked Razorpay) |
 | `tests/e2e/homepage.spec.js` | brand, navigation, CTAs, footer, links, console errors |
-| `tests/e2e/menu.spec.js` | categories, all 32 entries, prices, enquiry-only rules, images, search, FAQ |
+| `tests/e2e/menu.spec.js` | categories, all 32 entries, prices, images, search, FAQ |
+| `tests/e2e/prices.spec.js` | every one of the 32 products through the UI (card price, cart, online/COD totals), mixed/32-line carts, quantity change, removal, refresh, WhatsApp message amounts |
 | `tests/e2e/cart.spec.js` | cart behaviour, persistence, refresh/back, corrupt storage |
 | `tests/e2e/checkout.spec.js` | validation, payment choice, pricing table, WhatsApp message, duplicate submit |
 | `tests/e2e/payment.spec.js` | the 20 payment cases (API + UI states) |
@@ -43,11 +44,11 @@ npm run test:report                  # open the HTML trace viewer data after a f
 | `tests/support/*.mjs` | static server and payments mock server |
 
 ## Changing a price or product
-Update `data-price` in `index.html`, `pricePaise` in `payments/worker/src/catalog.js` and `tests/fixtures/products.js`. `consistency.test.js` fails if they disagree.
+Edit `data/menu.json`, run `python3 tools/build_menu.py`, and update `tests/fixtures/products.js` (the independently typed expected prices). `consistency.test.js` fails if they disagree.
 
 ## Not covered by automation (manual / needs your accounts)
 - **Real Razorpay test-mode checkout** (needs your Razorpay account): follow `payments/README.md` §5 with Razorpay's official test cards/UPI, and confirm the webhook shows "delivered" in the dashboard.
-- **Live site after deploy**: open https://anilmakhija.github.io/Rasodu-chulha/, add the thali, check the totals, send a COD order to WhatsApp (this one is real: stop at the WhatsApp screen), check Pay Securely only once `paymentApi` is set.
+- **Live site after deploy**: open https://softwarengineeringanil.github.io/Rasodu-chulha/, add the thali, check the totals, send a COD order to WhatsApp (this one is real: stop at the WhatsApp screen), check Pay Securely only once `paymentApi` is set.
 - **GA4 data**: requires your measurement ID; DebugView in Google Analytics shows live events.
 - **Lighthouse / Core Web Vitals**: run on the deployed URL (the suite checks budgets and layout shift, not Lighthouse scores).
 - **Real phones**: iOS Safari keyboard and WhatsApp hand-off.

@@ -7,7 +7,7 @@ export const SECRETS = {
   RAZORPAY_WEBHOOK_SECRET: 'test_webhook_secret_VALUE_abcdef',
   ORDER_TOKEN_SECRET: 'test_token_secret_VALUE_zzzzzz'
 };
-export const ORIGIN = 'https://anilmakhija.github.io';
+export const ORIGIN = 'https://softwarengineeringanil.github.io';
 
 export class FakeKV {
   constructor() { this.m = new Map(); }

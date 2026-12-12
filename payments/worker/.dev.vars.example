@@ -4,4 +4,4 @@ RAZORPAY_KEY_SECRET=replace_me
 RAZORPAY_WEBHOOK_SECRET=replace_me_with_a_long_random_string
 ORDER_TOKEN_SECRET=replace_me_with_another_long_random_string
 ENVIRONMENT=test
-ALLOWED_ORIGINS=http://localhost:8765,https://anilmakhija.github.io
+ALLOWED_ORIGINS=http://localhost:8765,https://softwarengineeringanil.github.io

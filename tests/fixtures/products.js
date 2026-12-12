@@ -1,7 +1,24 @@
 'use strict';
-/* Deterministic test data. Confirmed business facts only: one product has a confirmed price. */
-const CATALOGUE = { 'royal-thali': { name: 'Dal Baati Royal Thali', pricePaise: 19900 } };
-const WITH_UNPRICED = Object.assign({}, CATALOGUE, { 'classic-masala-maggi': { name: 'Classic Masala Maggi', pricePaise: null } });
+/* Deterministic test data. EXPECTED_PRICES is typed in independently from the owner's price list (regular prices, in rupees);
+   it is deliberately NOT read from data/menu.json, so a wrong catalogue price fails the tests. Red promotional prices from the old flyer
+   (60, 79, 89, 149...) must never appear. */
+const EXPECTED_PRICES = {
+  'Dal Baati Royal Thali': 199,
+  'Classic Masala Maggi': 80, 'Veggie Masala Maggi': 109, 'Korean Fire Maggi': 119, 'Desi Chilli Paneer': 249, 'Chilli Mushroom Magic': 219,
+  'Crispy Soya Chilli': 199, 'Soya Seekh Kebabs': 199, 'Dry Manchurian Bites': 199, 'Manchurian Gravy Delight': 199, 'Gobi Manchurian Crunch': 199,
+  'Paneer Manchurian': 249, 'Crispy Corn Crunch': 199, 'Classic Veg Fried Rice': 199, 'Schezwan Fire Fried Rice': 219, 'Bharwa Mirchi Pakoda': 189,
+  'Paneer Pakoda': 199, 'Bharwa Bread Pakoda': 189,
+  'Amritsari Aloo Paratha': 119, 'Royal Paneer Paratha': 129, 'Masaledar Gobi Paratha': 119, 'Garden Fresh Mix Veg Paratha': 119, 'Methi Thepla': 119,
+  'Extra Onion': 10, 'Cheese': 20, 'Garlic Chutney': 30,
+  'Dum Aloo Royal': 199, 'Paneer Lababdar Delight': 219, 'Paneer Do Pyaza': 219, 'Matar Paneer Gharwala': 219, 'Matar Mushroom Masala': 219, 'Methi Matar Mushroom': 199
+};
+const slug = (n) => n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ID_OF = { 'Dal Baati Royal Thali': 'royal-thali' };
+const idOf = (n) => ID_OF[n] || slug(n);
+const CATALOGUE = Object.fromEntries(Object.entries(EXPECTED_PRICES).map(([n, r]) => [idOf(n), { name: n, pricePaise: r * 100 }]));
+const WITH_UNPRICED = Object.assign({}, CATALOGUE, { 'trial-roti-meal': { name: 'Roti Meal — One Day Trial', pricePaise: null } });
+const MEAL_PLANS = { 'Daily Roti Meal': 3700, 'Complete Ghar Ka Khana': 4800 };
+const FORBIDDEN_PROMO_PRICES = { 'Classic Masala Maggi': [60], 'Veggie Masala Maggi': [79], 'Korean Fire Maggi': [89] };
 
 /* Mandatory pricing table from the brief: [qty, payment, expected paise] */
 const PRICING_TABLE = [
@@ -20,4 +37,4 @@ const MENU = {
 const ALL_NAMES = [].concat(...Object.values(MENU));            // 32
 const OBSOLETE = [/CHULHA15/i, /opening offer/i, /up to 25/i, /25% ?off/i, /₹ ?4,?200\b/, /₹ ?160\b/, /₹ ?180\b/];
 
-module.exports = { CATALOGUE, WITH_UNPRICED, PRICING_TABLE, MENU, ALL_NAMES, OBSOLETE };
+module.exports = { EXPECTED_PRICES, idOf, MEAL_PLANS, FORBIDDEN_PROMO_PRICES, CATALOGUE, WITH_UNPRICED, PRICING_TABLE, MENU, ALL_NAMES, OBSOLETE };

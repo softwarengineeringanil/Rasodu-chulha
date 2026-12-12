@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as H from './helpers.mjs';
+import { createRequire } from 'node:module';
 import { CATALOG } from '../src/catalog.js';
+const { EXPECTED_PRICES, idOf } = createRequire(import.meta.url)('../../../tests/fixtures/products.js');
 
 const { call, createOrder, makeEnv, goodBody, installRazorpayMock, rzpPayment, verifyBody, webhook, payId, stored, SECRETS, ORIGIN } = H;
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -35,6 +37,18 @@ test('pricing: 1 thali online = ₹199, 2 thalis online = ₹398 (server-calcula
   } finally { c.done(); }
 });
 
+test('pricing: every one of the 32 products is priced on the server at its regular price (qty 2)', async () => {
+  const c = setup();
+  try {
+    for (const [name, rupees] of Object.entries(EXPECTED_PRICES)) {
+      const r = await createOrder(makeEnv(), goodBody({ items: [{ id: idOf(name), qty: 2 }] }));   // fresh env per request: avoids the per-IP rate limit
+      assert.equal(r.status, 201, name); assert.equal(r.data.amount, rupees * 200, name);
+    }
+    const mixed = await newOrder(c, goodBody({ items: [{ id: 'royal-thali', qty: 1 }, { id: 'classic-masala-maggi', qty: 1 }, { id: 'cheese', qty: 2 }] }));
+    assert.equal(mixed.amount, (199 + 80 + 40) * 100);
+  } finally { c.done(); }
+});
+
 test('pricing: duplicate lines are merged, then priced on the server', async () => {
   const c = setup();
   try {
@@ -53,16 +67,16 @@ test('tampering: amount/price/discount/status/total sent by the browser are igno
   } finally { c.done(); }
 });
 
-test('validation: unknown / enquiry-only / unconfirmed-price products are rejected', async () => {
+test('validation: unknown / trial / plan / prototype-key products are rejected', async () => {
   const c = setup();
   try {
-    for (const id of ['classic-masala-maggi', 'trial-roti-meal', 'daily-roti-meal', '__proto__', 'constructor', 'toString']) {
+    for (const id of ['trial-roti-meal', 'double-meal-plan', 'classic-masala-maggi-promo', 'daily-roti-meal', '__proto__', 'constructor', 'toString']) {
       const r = await createOrder(c.env, goodBody({ items: [{ id, qty: 1 }] }));
       assert.equal(r.status, 400, id);
       assert.ok(r.data.fields.includes('item_unknown'));
     }
     assert.equal(c.rz.calls.length, 0, 'Razorpay must not be called for invalid orders');
-    assert.deepEqual(Object.keys(CATALOG), ['royal-thali'], 'only the confirmed-price product is payable online');
+    assert.deepEqual(Object.keys(CATALOG).sort(), Object.values(EXPECTED_PRICES).map((_, i) => idOf(Object.keys(EXPECTED_PRICES)[i])).sort(), 'exactly the 32 confirmed-price products are payable online');
   } finally { c.done(); }
 });
 

@@ -743,3 +743,32 @@ button{cursor:pointer}
 @media(min-width:760px) and (max-width:999px){.item-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1180px){.item-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .item-grid>.item{min-width:0}
+
+/* ---------- v6: every dish has a confirmed price and an Add to Cart control ---------- */
+.item__price--set{font-family:Lora,Georgia,serif;font-size:1.3rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--terracotta);line-height:1.1;font-variant-numeric:tabular-nums}
+.item__foot{flex-direction:column;align-items:stretch;gap:10px}
+.item__foot>.item__price{align-self:flex-start}
+.item__buy{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item__buy .qty{flex:none}
+.item__buy .qty button{width:40px;height:40px}
+.item__buy .btn{flex:1 1 104px;min-width:0;justify-content:center;white-space:nowrap}
+.item__foot>.btn{justify-content:center}
+.item__foot>.btn--wa-outline{align-self:flex-start}
+.item--photo>.item__foot{gap:8px}
+@media(max-width:639px){
+  .item__foot{flex-direction:row}
+  .item__price--set{grid-column:2;grid-row:3;font-size:1.2rem}
+  .item:not(.item--photo) .item__price--set{grid-column:1}
+  .item .item__buy{grid-column:1 / -1;grid-row:5}
+  .item--photo .item__buy{grid-column:2;grid-row:4;margin-top:4px}
+  .item .item__price--set{grid-row:3}
+  .item .btn--wa.no-js-only{grid-column:1 / -1}
+}
+@media(max-width:639px){
+  .item__buy{gap:6px}
+  .item__buy .qty button{width:34px;height:40px}
+  .item__buy .qty output{min-width:24px}
+  .item__buy .btn{flex:1 1 80px;padding-left:8px;padding-right:8px}
+}
+.item__buy .btn,.item__buy .qty button{min-height:44px;height:44px}
+.item__buy .qty button{min-width:34px}
