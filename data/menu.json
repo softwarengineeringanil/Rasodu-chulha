@@ -19,8 +19,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/classic-masala-maggi.webp",
-          "alt": "Classic Masala Maggi",
-          "photo": "pending"
+          "alt": "Classic Masala Maggi noodles with peas and chopped vegetables in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "veggie-masala-maggi",
@@ -33,8 +33,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/veggie-masala-maggi.webp",
-          "alt": "Veggie Masala Maggi",
-          "photo": "pending"
+          "alt": "Veggie Masala Maggi noodles with peas, carrot and capsicum in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "korean-fire-maggi",
@@ -47,8 +47,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/korean-fire-maggi.webp",
-          "alt": "Korean Fire Maggi",
-          "photo": "pending"
+          "alt": "Red, spicy Korean Fire Maggi noodles with peas in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "desi-chilli-paneer",
@@ -61,8 +61,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/desi-chilli-paneer.webp",
-          "alt": "Desi Chilli Paneer",
-          "photo": "pending"
+          "alt": "Desi Chilli Paneer: paneer cubes with capsicum in a glossy red sauce, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "chilli-mushroom-magic",
@@ -75,8 +75,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/chilli-mushroom-magic.webp",
-          "alt": "Chilli Mushroom Magic",
-          "photo": "pending"
+          "alt": "Chilli Mushroom Magic: saucy mushrooms garnished with spring onion, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "crispy-soya-chilli",
@@ -89,8 +89,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/crispy-soya-chilli.webp",
-          "alt": "Crispy Soya Chilli",
-          "photo": "pending"
+          "alt": "Crispy Soya Chilli: glazed soya pieces with spring onion, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "soya-seekh-kebabs",
@@ -103,8 +103,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/soya-seekh-kebabs.webp",
-          "alt": "Soya Seekh Kebabs",
-          "photo": "pending"
+          "alt": "Four grilled Soya Seekh Kebabs on a decorated terracotta plate with lettuce and green chutney",
+          "photo": "illustrative"
         },
         {
           "id": "dry-manchurian-bites",
@@ -117,8 +117,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/dry-manchurian-bites.webp",
-          "alt": "Dry Manchurian Bites",
-          "photo": "pending"
+          "alt": "Dry Manchurian Bites: fried vegetable balls in a dark sauce, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "manchurian-gravy-delight",
@@ -131,8 +131,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/manchurian-gravy-delight.webp",
-          "alt": "Manchurian Gravy Delight",
-          "photo": "pending"
+          "alt": "Manchurian Gravy Delight: vegetable balls in a glossy brown gravy with spring onion, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "gobi-manchurian-crunch",
@@ -145,8 +145,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/gobi-manchurian-crunch.webp",
-          "alt": "Gobi Manchurian Crunch",
-          "photo": "pending"
+          "alt": "Gobi Manchurian Crunch: crisp red-glazed pieces with green capsicum, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "paneer-manchurian",
@@ -159,8 +159,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/paneer-manchurian.webp",
-          "alt": "Paneer Manchurian",
-          "photo": "pending"
+          "alt": "Paneer Manchurian: paneer cubes and capsicum in a rich sauce, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "crispy-corn-crunch",
@@ -173,8 +173,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/crispy-corn-crunch.webp",
-          "alt": "Crispy Corn Crunch",
-          "photo": "pending"
+          "alt": "Crispy Corn Crunch: golden corn tossed with red and green peppers, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "classic-veg-fried-rice",
@@ -187,8 +187,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/classic-veg-fried-rice.webp",
-          "alt": "Classic Veg Fried Rice",
-          "photo": "pending"
+          "alt": "Classic Veg Fried Rice with peas and carrot on a terracotta plate",
+          "photo": "illustrative"
         },
         {
           "id": "schezwan-fire-fried-rice",
@@ -201,8 +201,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/schezwan-fire-fried-rice.webp",
-          "alt": "Schezwan Fire Fried Rice",
-          "photo": "pending"
+          "alt": "Schezwan Fire Fried Rice: red spicy fried rice with peas on a terracotta plate",
+          "photo": "illustrative"
         },
         {
           "id": "bharwa-mirchi-pakoda",
@@ -215,8 +215,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/bharwa-mirchi-pakoda.webp",
-          "alt": "Bharwa Mirchi Pakoda",
-          "photo": "pending"
+          "alt": "Two Bharwa Mirchi Pakoda (stuffed chilli fritters) on a terracotta plate with green chutney",
+          "photo": "illustrative"
         },
         {
           "id": "paneer-pakoda",
@@ -229,8 +229,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/paneer-pakoda.webp",
-          "alt": "Paneer Pakoda",
-          "photo": "pending"
+          "alt": "Golden Paneer Pakoda pieces on a terracotta plate with green chutney",
+          "photo": "illustrative"
         },
         {
           "id": "bharwa-bread-pakoda",
@@ -243,8 +243,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/bharwa-bread-pakoda.webp",
-          "alt": "Bharwa Bread Pakoda",
-          "photo": "pending"
+          "alt": "Stuffed Bharwa Bread Pakoda triangles with a green chutney filling and a bowl of green chutney",
+          "photo": "illustrative"
         }
       ]
     },
@@ -265,8 +265,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/amritsari-aloo-paratha.webp",
-          "alt": "Amritsari Aloo Paratha",
-          "photo": "pending"
+          "alt": "Amritsari Aloo Paratha topped with a cube of butter on a terracotta plate",
+          "photo": "illustrative"
         },
         {
           "id": "royal-paneer-paratha",
@@ -279,8 +279,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/royal-paneer-paratha.webp",
-          "alt": "Royal Paneer Paratha",
-          "photo": "pending"
+          "alt": "Royal Paneer Paratha topped with butter on a terracotta plate",
+          "photo": "illustrative"
         },
         {
           "id": "masaledar-gobi-paratha",
@@ -293,8 +293,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/masaledar-gobi-paratha.webp",
-          "alt": "Masaledar Gobi Paratha",
-          "photo": "pending"
+          "alt": "Masaledar Gobi Paratha, stuffed flatbreads topped with butter, on a terracotta plate",
+          "photo": "illustrative"
         },
         {
           "id": "garden-fresh-mix-veg-paratha",
@@ -307,8 +307,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/garden-fresh-mix-veg-paratha.webp",
-          "alt": "Garden Fresh Mix Veg Paratha",
-          "photo": "pending"
+          "alt": "Garden Fresh Mix Veg Paratha topped with butter on a terracotta plate",
+          "photo": "illustrative"
         },
         {
           "id": "methi-thepla",
@@ -321,8 +321,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/methi-thepla.webp",
-          "alt": "Methi Thepla",
-          "photo": "pending"
+          "alt": "A stack of Methi Thepla flatbreads with a small bowl of curd",
+          "photo": "illustrative"
         }
       ],
       "addons_title": "Paratha add-ons",
@@ -337,8 +337,8 @@
           "order": "whatsapp-enquiry",
           "addon": true,
           "image": "assets/images/menu/extra-onion.webp",
-          "alt": "Extra Onion",
-          "photo": "pending"
+          "alt": "Extra Onion: sliced raw red onion rings in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "cheese",
@@ -350,8 +350,8 @@
           "order": "whatsapp-enquiry",
           "addon": true,
           "image": "assets/images/menu/cheese.webp",
-          "alt": "Cheese",
-          "photo": "pending"
+          "alt": "Cheese add-on: grated cheese in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "garlic-chutney",
@@ -363,8 +363,8 @@
           "order": "whatsapp-enquiry",
           "addon": true,
           "image": "assets/images/menu/garlic-chutney.webp",
-          "alt": "Garlic Chutney",
-          "photo": "pending"
+          "alt": "Garlic Chutney: a bowl of red garlic chutney on a wooden board",
+          "photo": "illustrative"
         }
       ]
     },
@@ -385,8 +385,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/dum-aloo-royal.webp",
-          "alt": "Dum Aloo Royal",
-          "photo": "pending"
+          "alt": "Dum Aloo Royal: baby potatoes in a spiced gravy with cream and coriander, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "paneer-lababdar-delight",
@@ -399,8 +399,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/paneer-lababdar-delight.webp",
-          "alt": "Paneer Lababdar Delight",
-          "photo": "pending"
+          "alt": "Paneer Lababdar Delight: paneer in a creamy orange gravy with a swirl of cream and coriander, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "paneer-do-pyaza",
@@ -413,8 +413,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/paneer-do-pyaza.webp",
-          "alt": "Paneer Do Pyaza",
-          "photo": "pending"
+          "alt": "Paneer Do Pyaza: paneer cubes with onion petals in a spiced gravy, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "matar-paneer-gharwala",
@@ -427,8 +427,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/matar-paneer-gharwala.webp",
-          "alt": "Matar Paneer Gharwala",
-          "photo": "pending"
+          "alt": "Matar Paneer Gharwala: paneer cubes and green peas in a red gravy, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "matar-mushroom-masala",
@@ -441,8 +441,8 @@
           "order": "whatsapp-enquiry",
           "addon": false,
           "image": "assets/images/menu/matar-mushroom-masala.webp",
-          "alt": "Matar Mushroom Masala",
-          "photo": "pending"
+          "alt": "Matar Mushroom Masala: mushrooms and green peas in a spiced gravy, in a terracotta bowl",
+          "photo": "illustrative"
         },
         {
           "id": "methi-matar-mushroom",
@@ -479,8 +479,8 @@
     "price": 19900,
     "priceStatus": "confirmed",
     "order": "cart",
-    "image": "assets/img/homemade-serving.webp",
-    "alt": "Dal Baati Royal Thali being served on a brass thali",
-    "photo": "owner-to-confirm"
+    "image": "assets/images/menu/royal-thali.webp",
+    "alt": "Dal Baati Royal Thali on a steel thali: two baati, dal, onion salad, chutney and pickle in small bowls",
+    "photo": "illustrative"
   }
 }

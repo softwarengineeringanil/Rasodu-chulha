@@ -9,6 +9,7 @@ exclude:
   - test-results
   - .tmp
   - photos-inbox
+  - photos-source
   - playwright-report
   - package.json
   - package-lock.json

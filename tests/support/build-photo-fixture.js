@@ -21,7 +21,7 @@ module.exports = async function build() {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   for (const [i, e] of entries.entries()) {
-    for (const [suffix, w, h] of [['', 800, 600], ['-480', 480, 360]]) {
+    for (const [suffix, w, h] of [['', 768, 960], ['-480', 480, 600]]) {
       const b64 = await page.evaluate(([color, label, w, h]) => {
         const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
         g.fillStyle = color; g.fillRect(0, 0, w, h);

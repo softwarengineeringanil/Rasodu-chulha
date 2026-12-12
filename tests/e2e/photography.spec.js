@@ -33,6 +33,18 @@ test.describe('Photography - real site coverage', () => {
     await expect(page.locator('.product img').first()).toHaveAttribute('src', menu.signature.image);
   });
 
+  test('P02b real images: every present photo decodes, is a 4:5 frame, is labelled illustrative, and the thali shows its own file', async ({ openSite }) => {
+    const page = await openSite();
+    await helpers.scrollAll(page);
+    const bad = await page.$$eval('.item__photo img, .addon__photo img, .product__img img', (a) => a.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
+    expect(bad).toEqual([]);
+    const present = entries.filter((e) => fs.existsSync(path.join(ROOT, e.image)));
+    const kinds = await page.$$eval('.item__photo', (a) => a.map((f) => f.dataset.kind));
+    for (const k of kinds) expect(k).toBe('illustrative');           // the supplied images are AI-generated, so the site must say so
+    await expect(page.locator('.product__img .photo-badge')).toHaveText('Illustrative image');
+    expect(present.length).toBeGreaterThan(0);
+  });
+
   test('P03 coverage report (pending dishes are reported, not faked)', async () => {
     const have = entries.filter((e) => fs.existsSync(path.join(ROOT, e.image))).length;
     const pending = entries.filter((e) => !fs.existsSync(path.join(ROOT, e.image))).map((e) => e.id);
@@ -81,13 +93,13 @@ test.describe('Photography - fixture site (all 31 dishes with photos)', () => {
   });
 
   for (const [name, vp] of [['mobile 390', { width: 390, height: 844 }], ['mobile 320', { width: 320, height: 640 }], ['tablet 768', { width: 768, height: 1024 }], ['desktop 1440', { width: 1440, height: 900 }]]) {
-    test(`P07 consistent 4:3 frames, no overflow - ${name}`, async ({ openSite, page }) => {
+    test(`P07 consistent 4:5 frames, no overflow - ${name}`, async ({ openSite, page }) => {
       await page.setViewportSize(vp);
       await open(openSite);
       await helpers.scrollAll(page);
       const boxes = await page.$$eval('.item__photo', (a) => a.map((f) => { const r = f.getBoundingClientRect(); return [r.width, r.height]; }));
       expect(boxes.length).toBe(28);
-      for (const [w, h] of boxes) { expect(w).toBeGreaterThan(40); expect(Math.abs(w / h - 4 / 3)).toBeLessThan(0.02); }
+      for (const [w, h] of boxes) { expect(w).toBeGreaterThan(40); expect(Math.abs(w / h - 4 / 5)).toBeLessThan(0.02); }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
   }

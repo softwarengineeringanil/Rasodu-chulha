@@ -1,0 +1,34 @@
+file,listed_as,actually_shows_menu_id,note
+01-dal-baati-royal-thali.jpg,Dal Baati Royal Thali,royal-thali,SHIFTED: file shows royal-thali
+02-classic-masala-maggi.jpg,Classic Masala Maggi,classic-masala-maggi,ok
+03-veggie-masala-maggi.jpg,Veggie Masala Maggi,veggie-masala-maggi,ok
+04-korean-fire-maggi.jpg,Korean Fire Maggi,korean-fire-maggi,ok
+05-desi-chilli-paneer.jpg,Desi Chilli Paneer,desi-chilli-paneer,ok
+06-chilli-mushroom-magic.jpg,Chilli Mushroom Magic,chilli-mushroom-magic,ok
+07-crispy-soya-chilli.jpg,Crispy Soya Chilli,crispy-soya-chilli,ok
+08-soya-seekh-kebabs.jpg,Soya Seekh Kebabs,soya-seekh-kebabs,ok
+09-dry-manchurian-bites.jpg,Dry Manchurian Bites,dry-manchurian-bites,ok
+10-manchurian-gravy-delight.jpg,Manchurian Gravy Delight,manchurian-gravy-delight,ok
+11-gobi-manchurian-crunch.jpg,Gobi Manchurian Crunch,gobi-manchurian-crunch,ok
+12-paneer-manchurian.jpg,Paneer Manchurian,paneer-manchurian,ok
+13-crispy-corn-crunch.jpg,Crispy Corn Crunch,crispy-corn-crunch,ok
+14-classic-veg-fried-rice.jpg,Classic Veg Fried Rice,classic-veg-fried-rice,ok
+15-schezwan-fire-fried-rice.jpg,Schezwan Fire Fried Rice,schezwan-fire-fried-rice,ok
+16-bharwa-mirchi-pakoda.jpg,Bharwa Mirchi Pakoda,bharwa-mirchi-pakoda,ok
+17-paneer-pakoda.jpg,Paneer Pakoda,paneer-pakoda,ok
+18-bharwa-bread-pakoda.jpg,Bharwa Bread Pakoda,bharwa-bread-pakoda,ok
+19-amritsari-aloo-paratha.jpg,Amritsari Aloo Paratha,amritsari-aloo-paratha,ok
+20-royal-paneer-paratha.jpg,Royal Paneer Paratha,royal-paneer-paratha,ok
+21-masaledar-gobi-paratha.jpg,Masaledar Gobi Paratha,masaledar-gobi-paratha,ok
+22-garden-fresh-mix-veg-paratha.jpg,Garden Fresh Mix Veg Paratha,garden-fresh-mix-veg-paratha,ok
+23-methi-thepla.jpg,Methi Thepla,(none),"UNUSED: generic paratha, duplicates the look of #19-22"
+24-extra-onion.jpg,Extra Onion,methi-thepla,SHIFTED: file shows methi-thepla
+25-cheese.jpg,Cheese,extra-onion,SHIFTED: file shows extra-onion
+26-garlic-chutney.jpg,Garlic Chutney,cheese,SHIFTED: file shows cheese
+27-dum-aloo-royal.jpg,Dum Aloo Royal,garlic-chutney,SHIFTED: file shows garlic-chutney
+28-paneer-lababdar-delight.jpg,Paneer Lababdar Delight,dum-aloo-royal,SHIFTED: file shows dum-aloo-royal
+29-paneer-do-pyaza.jpg,Paneer Do Pyaza,paneer-lababdar-delight,SHIFTED: file shows paneer-lababdar-delight
+30-matar-paneer-gharwala.jpg,Matar Paneer Gharwala,paneer-do-pyaza,SHIFTED: file shows paneer-do-pyaza
+31-matar-mushroom-masala.jpg,Matar Mushroom Masala,matar-paneer-gharwala,SHIFTED: file shows matar-paneer-gharwala
+32-methi-matar-mushroom.jpg,Methi Matar Mushroom,matar-mushroom-masala,SHIFTED: file shows matar-mushroom-masala
+(none),Methi Matar Mushroom,(no image supplied),MISSING: needs a new image

@@ -42,11 +42,24 @@ test('signature thali image exists and is the one used by the cart product', () 
   assert.ok(fs.existsSync(path.join(ROOT, menu.signature.image)));
   assert.equal(menu.signature.price, 19900);
 });
-test('present menu images are WebP, 4:3 and have a 480w sibling', () => {
+test('present menu images are WebP, 768x960 (4:5) and have a 480x600 sibling', () => {
   for (const e of entries) {
     const f = path.join(ROOT, e.image);
     if (!fs.existsSync(f)) continue;
     const b = fs.readFileSync(f); assert.equal(b.toString('ascii', 0, 4), 'RIFF'); assert.equal(b.toString('ascii', 8, 12), 'WEBP');
     assert.ok(fs.existsSync(f.replace(/\.webp$/, '-480.webp')), e.id + ' missing -480 variant');
+    assert.equal(b.readUInt16LE(26) & 0x3fff, 768, e.id + ' width'); assert.equal(b.readUInt16LE(28) & 0x3fff, 960, e.id + ' height');
   }
+});
+
+test('verified supplied-image mapping: shifted files are documented and only Methi Matar Mushroom lacks a photo', () => {
+  const csv = fs.readFileSync(path.join(ROOT, 'photos-source/image-map-verified.csv'), 'utf8');
+  assert.match(csv, /24-extra-onion\.jpg,Extra Onion,methi-thepla,SHIFTED/);
+  assert.match(csv, /32-methi-matar-mushroom\.jpg,Methi Matar Mushroom,matar-mushroom-masala,SHIFTED/);
+  const missing = entries.filter((e) => !fs.existsSync(path.join(ROOT, e.image))).map((e) => e.id);
+  assert.deepEqual(missing, ['methi-matar-mushroom']);
+  assert.equal(menu.signature.photo, 'illustrative');
+});
+test('supplied images are all AI-generated: every present photo is marked illustrative, none authentic', () => {
+  for (const e of entries) if (fs.existsSync(path.join(ROOT, e.image))) assert.equal(e.photo, 'illustrative', e.id);
 });

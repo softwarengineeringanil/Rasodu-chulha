@@ -32,15 +32,15 @@ def photo(it):
     if not has_photo(it): return ''
     stem = it['image'].rsplit('.', 1)[0]
     small = root / f'{stem}-480.webp'
-    srcset = f' srcset="{E(stem)}-480.webp 480w, {E(it["image"])} 800w" sizes="(min-width:1000px) 320px, (min-width:640px) 46vw, 104px"' if small.is_file() else ''
+    srcset = f' srcset="{E(stem)}-480.webp 480w, {E(it["image"])} 768w" sizes="(min-width:1000px) 320px, (min-width:640px) 46vw, 104px"' if small.is_file() else ''
     kind = it.get('photo', 'authentic')
     return (f'<div class="item__photo" data-kind="{E(kind)}"><img src="{E(it["image"])}"{srcset} alt="{E(it.get("alt", it["name"]))}" '
-            f'width="800" height="600" loading="lazy" decoding="async"></div>')
+            f'width="768" height="960" loading="lazy" decoding="async"></div>')
 
 def addon_thumb(it):
     if not has_photo(it): return ''
     return (f'<span class="addon__photo" data-kind="{E(it.get("photo", "authentic"))}"><img src="{E(it["image"])}" alt="" '
-            f'width="800" height="600" loading="lazy" decoding="async"></span>')
+            f'width="768" height="960" loading="lazy" decoding="async"></span>')
 
 def card(it):
     img = photo(it)

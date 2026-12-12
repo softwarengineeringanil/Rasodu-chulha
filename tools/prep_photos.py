@@ -2,13 +2,13 @@
 """Turn raw food photos into the website's consistent menu images.
 
   1. Put one photo per dish in  photos-inbox/<product-id>.jpg  (or .jpeg/.png/.webp). Ids are in data/menu.json
-     (e.g. classic-masala-maggi.jpg). Landscape, at least 1200 px wide, shot to docs/PHOTOGRAPHY.md.
+     (e.g. classic-masala-maggi.jpg). Portrait (3:4 or 4:5), at least 700x875 px, shot to docs/PHOTOGRAPHY.md.
   2. python3 tools/prep_photos.py --kind authentic        # photos of Rasodu Chulha's real dishes
      python3 tools/prep_photos.py --kind illustrative     # AI-generated / stock images (shown with an "Illustrative image" label)
   3. python3 tools/build_menu.py                          # puts the new photos into index.html
 
-What it does for EVERY image, so the collection stays uniform: fix phone rotation, centre-crop to 4:3 (or --focus X,Y to
-move the crop), resize to 800x600 plus a 480x360 version for small screens, light sharpening, WebP. It does NOT recolour the
+What it does for EVERY image, so the collection stays uniform: fix phone rotation, centre-crop to 4:5 (or --focus X,Y to
+move the crop), resize to 768x960 plus a 480x600 version for small screens, light sharpening, WebP. It does NOT recolour the
 food. It warns about photos whose brightness or warmth differs a lot from the rest, so you can reshoot or re-edit them.
 Requires Pillow (pip install pillow)."""
 import argparse, json, statistics, sys
@@ -16,7 +16,8 @@ from pathlib import Path
 from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-SIZES = {'': (800, 600), '-480': (480, 360)}
+ASPECT = 4 / 5                                  # portrait frame: matches the supplied 3:4 portrait photos with minimal cropping
+SIZES = {'': (768, 960), '-480': (480, 600)}
 EXTS = ('.jpg', '.jpeg', '.png', '.webp')
 
 def catalogue_ids(data):
@@ -31,15 +32,15 @@ def find_source(inbox, pid):
         if p.is_file(): return p
     return None
 
-def crop43(im, focus):
+def crop_frame(im, focus):
     w, h = im.size
-    target = 4 / 3
+    target = ASPECT
     if w / h > target:                         # too wide: crop the sides
         nw = round(h * target); x = round((w - nw) * focus[0]); return im.crop((x, 0, x + nw, h))
     nh = round(w / target); y = round((h - nh) * focus[1]); return im.crop((0, y, w, y + nh))
 
 def stats(im):
-    raw = im.resize((64, 48)).convert('RGB').tobytes(); n = len(raw) // 3
+    raw = im.resize((64, 80)).convert('RGB').tobytes(); n = len(raw) // 3
     r = sum(raw[0::3]) / n; g = sum(raw[1::3]) / n; b = sum(raw[2::3]) / n
     return {'lum': 0.2126 * r + 0.7152 * g + 0.0722 * b, 'warmth': r / max(b, 1)}
 
@@ -49,9 +50,9 @@ def main():
     ap.add_argument('--out', default=str(ROOT / 'assets/images/menu'))
     ap.add_argument('--root', default=str(ROOT), help='site root holding data/menu.json')
     ap.add_argument('--kind', choices=['authentic', 'illustrative'], required=True, help='what the photos are: be honest, the site labels illustrative images')
-    ap.add_argument('--focus', default='0.5,0.5', help='crop centre as X,Y between 0 and 1 (default centre)')
+    ap.add_argument('--focus', default='0.5,0.55', help='crop centre as X,Y between 0 and 1 (default: centred, slightly low because the dish sits in the lower part of the frame)')
     ap.add_argument('--quality', type=int, default=80)
-    ap.add_argument('--allow-small', action='store_true', help='accept sources below 1200x900 px (not recommended)')
+    ap.add_argument('--allow-small', action='store_true', help='accept sources below 700x875 px (not recommended)')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     root, inbox, out = Path(a.root), Path(a.inbox), Path(a.out)
@@ -69,9 +70,8 @@ def main():
         if not src: continue
         im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
         w, h = im.size
-        if w < h: problems.append(f'{pid}: portrait photo ({w}x{h}); shoot landscape 4:3'); continue
-        if (w < 1200 or h < 900) and not a.allow_small: problems.append(f'{pid}: only {w}x{h}px, need at least 1200x900'); continue
-        c = crop43(im, focus); st[pid] = stats(c); sizes = []
+        if (w < 700 or h < 875) and not a.allow_small: problems.append(f'{pid}: only {w}x{h}px, need at least 700x875'); continue
+        c = crop_frame(im, focus); st[pid] = stats(c); sizes = []
         for suffix, size in SIZES.items():
             r = c.resize(size, Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=0.8, percent=40, threshold=3))
             dest = out / f'{pid}{suffix}.webp'

@@ -99,7 +99,7 @@ test.describe('Site integrity & performance', () => {
     expect(errs).toEqual([]); expect(failed).toEqual([]);
   });
 
-  test('images are optimised: modern formats / SVG, each under 200 KB, total under 1 MB', async () => {
+  test('images are optimised: modern formats / SVG, each under 200 KB (menu photos under 80 KB), site assets under 4 MB on disk (menu photos are lazy-loaded)', async () => {
     const dir = path.join(ROOT, 'assets'); const big = []; let total = 0; const odd = [];
     // og-image stays JPEG: social crawlers do not all support WebP.
     (function walk(d) {
@@ -107,11 +107,12 @@ test.describe('Site integrity & performance', () => {
         const f = path.join(d, e.name);
         if (e.isDirectory()) { walk(f); continue; }
         const sz = fs.statSync(f).size; total += sz;
+        if (f.includes('images/menu') && sz > 80 * 1024) big.push(e.name + ' ' + Math.round(sz / 1024) + 'KB (menu photo >80KB)');
         if (sz > 200 * 1024) big.push(e.name + ' ' + Math.round(sz / 1024) + 'KB');
         if (/\.(png|jpe?g)$/i.test(e.name) && sz > 60 * 1024 && e.name !== 'og-image.jpg') odd.push(e.name);
       }
     })(dir);
-    expect(big).toEqual([]); expect(odd, 'large PNG/JPEG should be WebP').toEqual([]); expect(total).toBeLessThan(1024 * 1024);
+    expect(big).toEqual([]); expect(odd, 'large PNG/JPEG should be WebP').toEqual([]); expect(total).toBeLessThan(4 * 1024 * 1024);
   });
 
   test('lazy loading: below-the-fold images are lazy, the hero image is not', async ({ openSite }) => {

@@ -1,6 +1,6 @@
 # Menu photography guide
 
-**Status:** the pipeline is built and tested; **no menu photographs exist yet** (31 of 31 menu dishes pending). The Dal Baati Royal Thali uses the existing `assets/img/homemade-serving.webp` (provenance to be confirmed by the owner). Nothing on the site pretends otherwise: a dish with no photo simply shows no photo.
+**Status:** 31 of 32 entries (30 menu dishes + the thali) use the supplied AI-generated images, shown as portrait 4:5 (768x960, plus 480x600) and labelled **Illustrative image**. **Methi Matar Mushroom has no image** (none was supplied that shows it). The supplied files 24-32 were shifted by one dish; the correction is recorded in `photos-source/image-map-verified.csv` and the originals are kept in `photos-source/`. Replace any of them with real kitchen photos using the workflow below and mark them `authentic`.
 
 ## Rules (non-negotiable)
 1. **Real photos first.** Photograph the actual dish from the Rasodu Chulha kitchen. This is what customers will receive.
@@ -9,11 +9,11 @@
 4. One unique image per dish. Never reuse an image across dishes. No cartoons, clipart, or copyrighted images.
 
 ## Art direction (all 32 dishes)
-Warm Indian homemade food photography, premium editorial. 4:3 landscape, camera ~45 degrees above the dish, warm soft window daylight (no flash, no harsh shadows), cream / light-wood / earthy surface, consistent plain ceramic or brass serveware, natural (not over-saturated) food colour, dish fills ~60-70% of the frame with a little breathing room, shallow but readable depth of field, no text, no people, no logos, no hands holding phones.
+Warm Indian homemade food photography, premium editorial. 4:5 portrait, camera ~45 degrees above the dish, warm soft window daylight (no flash, no harsh shadows), cream / light-wood / earthy surface, consistent plain ceramic or brass serveware, natural (not over-saturated) food colour, dish fills ~60-70% of the frame with a little breathing room, shallow but readable depth of field, no text, no people, no logos, no hands holding phones.
 
 ## How to add photos
 1. Put the raw photos in `photos-inbox/` named `<id>.jpg` (ids below).
-2. `python3 tools/prep_photos.py --kind authentic` (or `--kind illustrative`). It crops to 4:3, writes `assets/images/menu/<id>.webp` (800x600) and `<id>-480.webp`, flags too-small, wrong-orientation and off-colour outliers, and prints coverage.
+2. `python3 tools/prep_photos.py --kind authentic` (or `--kind illustrative`). It crops to 4:5, writes `assets/images/menu/<id>.webp` (768x960) and `<id>-480.webp` (480x600), flags too-small, wrong-orientation and off-colour outliers, and prints coverage.
 3. `python3 tools/build_menu.py` regenerates the menu HTML and structured data.
 4. `npm test` (the photography tests then check mapping, alt text, 4:3 frames, lazy-loading, fallback and CLS). `REQUIRE_ALL_PHOTOS=1 npx playwright test tests/e2e/photography.spec.js` fails until all 31 exist.
 5. Commit `assets/images/menu/` and `data/menu.json`. Do not commit `photos-inbox/`.
