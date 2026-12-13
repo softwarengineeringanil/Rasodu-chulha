@@ -65,7 +65,7 @@ test.describe('Rice Combos - content and ordering', () => {
     await page.fill('#menuQ', 'methi matar mushroom');
     await expect(page.locator('.item:visible h4')).toHaveText(['Methi Matar Mushroom', 'Methi Matar Mushroom Rice Combo']);
     await page.fill('#menuQ', '');
-    await expect(page.locator('.item:visible')).toHaveCount(40);
+    await expect(page.locator('.item:visible')).toHaveCount(46);
   });
 
   test('RC05 existing dishes are unchanged: Matar Paneer Gharwala stays ₹219 and Methi Matar Mushroom stays ₹199 in Sabzi Specials', async ({ openSite }) => {

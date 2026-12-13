@@ -6,11 +6,11 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '../..');
 const menu = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/menu.json'), 'utf8'));
 const entries = [].concat(...menu.categories.map((c) => c.items.concat(c.addons || [])));
-const COMBO_IDS = menu.categories.find((c) => c.id === 'rice-combos').items.map((e) => e.id);
+const COMBO_IDS = ['rice-combos', 'store-99'].flatMap((id) => menu.categories.find((c) => c.id === id).items.map((e) => e.id));
 const KINDS = ['pending', 'authentic', 'illustrative', 'owner-to-confirm'];
 
-test('catalogue has 40 menu entries (31 original + 9 rice combos) + the signature thali = 41', () => {
-  assert.equal(entries.length, 40);
+test('catalogue has 46 menu entries (31 original + 9 rice combos + 6 ₹99 Store) + the signature thali = 47', () => {
+  assert.equal(entries.length, 46);
   assert.equal(menu.signature.id, 'royal-thali');
 });
 test('every entry has an image path of the form assets/images/menu/<id>.webp', () => {

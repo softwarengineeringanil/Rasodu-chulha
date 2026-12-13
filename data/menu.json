@@ -601,6 +601,99 @@
           "photo": "pending"
         }
       ]
+    },
+    {
+      "id": "store-99",
+      "anchor": "cat-store-99",
+      "title": "₹99 Store",
+      "variant": "store",
+      "sub": "Snacks and quick bites from our home kitchen, every one at ₹99.",
+      "items": [
+        {
+          "id": "chatpata-kanda-batata-poha",
+          "name": "Chatpata Kanda Batata Poha",
+          "desc": "Poha with onion and potato in a tangy, spicy masala.",
+          "price": 9900,
+          "category": "store-99",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/chatpata-kanda-batata-poha.webp",
+          "alt": "Chatpata Kanda Batata Poha",
+          "photo": "pending"
+        },
+        {
+          "id": "veg-rava-appe",
+          "name": "Veg Rava Appe (Veg Rava Bites)",
+          "desc": "Bite-sized savoury rava appe made with vegetables.",
+          "price": 9900,
+          "category": "store-99",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/veg-rava-appe.webp",
+          "alt": "Veg Rava Appe (Veg Rava Bites)",
+          "photo": "pending"
+        },
+        {
+          "id": "veg-masala-vermicelli",
+          "name": "Veg Masala Vermicelli",
+          "desc": "Vermicelli cooked with vegetables and masala.",
+          "price": 9900,
+          "category": "store-99",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/veg-masala-vermicelli.webp",
+          "alt": "Veg Masala Vermicelli",
+          "photo": "pending"
+        },
+        {
+          "id": "gulab-jamun-4-pcs",
+          "name": "Gulab Jamun (4 pcs)",
+          "desc": "Four pieces of classic gulab jamun.",
+          "price": 9900,
+          "category": "store-99",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/gulab-jamun-4-pcs.webp",
+          "alt": "Gulab Jamun (4 pcs)",
+          "photo": "pending"
+        },
+        {
+          "id": "plain-bread-pakoda-4-pcs",
+          "name": "Plain Bread Pakoda (4 pcs)",
+          "desc": "Four pieces of plain bread pakoda.",
+          "price": 9900,
+          "category": "store-99",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/plain-bread-pakoda-4-pcs.webp",
+          "alt": "Plain Bread Pakoda (4 pcs)",
+          "photo": "pending"
+        },
+        {
+          "id": "corn-pakoda",
+          "name": "Corn Pakoda",
+          "desc": "Pakoda made with corn.",
+          "price": 9900,
+          "category": "store-99",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/corn-pakoda.webp",
+          "alt": "Corn Pakoda",
+          "photo": "pending"
+        }
+      ]
     }
   ],
   "trials": [
@@ -624,5 +717,23 @@
     "image": "assets/images/menu/royal-thali.webp",
     "alt": "Dal Baati Royal Thali on a steel thali: two baati, dal, onion salad, chutney and pickle in small bowls",
     "photo": "illustrative"
-  }
+  },
+  "plans": [
+    {
+      "id": "daily-roti-meal",
+      "name": "Daily Roti Meal",
+      "price": 377000,
+      "priceStatus": "confirmed",
+      "unit": "month",
+      "order": "whatsapp-enquiry"
+    },
+    {
+      "id": "complete-ghar-ka-khana",
+      "name": "Complete Ghar Ka Khana",
+      "price": 455000,
+      "priceStatus": "confirmed",
+      "unit": "month",
+      "order": "whatsapp-enquiry"
+    }
+  ]
 }

@@ -11,25 +11,25 @@ test.describe('Menu', () => {
     await expect(page.locator('#menuQ')).toBeVisible();
   });
 
-  test('all six categories are present in the category navigation and as sections', async ({ openSite }) => {
+  test('all seven categories are present in the category navigation and as sections', async ({ openSite }) => {
     const page = await openSite();
     const chips = await page.locator('nav.chips a').allInnerTexts();
-    expect(chips.map((s) => s.trim())).toEqual(['Rajasthani Signature', 'Maggi & Indo-Chinese', 'Paratha & Curd', 'Sabzi Specials', 'Rice Combos', 'Add-ons']);
-    for (const id of ['cat-rajasthani', 'cat-maggi', 'cat-paratha', 'cat-sabzi', 'cat-rice-combos', 'cat-addons']) await expect(page.locator('#' + id)).toHaveCount(1);
+    expect(chips.map((s) => s.trim())).toEqual(['Rajasthani Signature', 'Maggi & Indo-Chinese', 'Paratha & Curd', 'Sabzi Specials', 'Rice Combos', '₹99 Store', 'Add-ons']);
+    for (const id of ['cat-rajasthani', 'cat-maggi', 'cat-paratha', 'cat-sabzi', 'cat-rice-combos', 'cat-store-99', 'cat-addons']) await expect(page.locator('#' + id)).toHaveCount(1);
   });
 
-  test('all 41 catalogue entries are present exactly once', async ({ openSite }) => {
+  test('all 47 catalogue entries are present exactly once', async ({ openSite }) => {
     const page = await openSite();
-    expect(ALL_NAMES.length).toBe(41);
+    expect(ALL_NAMES.length).toBe(47);
     const texts = await page.locator(NAME_SEL).evaluateAll((els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
     for (const name of ALL_NAMES) {
       const n = texts.filter((t) => t === name || (t.startsWith(name + ' ') && !ALL_NAMES.includes(t))).length;   // a text that is itself another dish's name never counts for a shorter name
       expect(n, name).toBe(1);
     }
-    expect(texts.length).toBe(41);
+    expect(texts.length).toBe(47);
   });
 
-  test('category sizes: 1 + 17 + 5 + 6 + 9 + 3', async ({ openSite }) => {
+  test('category sizes: 1 + 17 + 5 + 6 + 9 + 6 + 3', async ({ openSite }) => {
     const page = await openSite();
     const count = (id) => page.locator(inCat(id)).count();
     expect(await count('cat-rajasthani')).toBe(MENU.signature.length);
@@ -37,6 +37,7 @@ test.describe('Menu', () => {
     expect(await count('cat-paratha')).toBe(5);
     expect(await count('cat-sabzi')).toBe(6);
     expect(await count('cat-rice-combos')).toBe(9);
+    expect(await count('cat-store-99')).toBe(6);
     expect(await count('cat-addons')).toBe(3);
   });
 
@@ -62,7 +63,7 @@ test.describe('Menu', () => {
   test('monthly plans: confirmed prices and inclusions', async ({ openSite }) => {
     const page = await openSite();
     const t = (await page.locator('#plans').innerText()).replace(/\s+/g, ' ');
-    expect(t).toContain('₹3,700'); expect(t).toContain('₹4,800');
+    expect(t).toContain('₹3,770'); expect(t).toContain('₹4,550'); expect(t).not.toMatch(/3,700|4,800/);
     const daily = (await page.locator('#plans .plan', { hasText: 'Daily Roti Meal' }).first().innerText()).replace(/\s+/g, ' ');
     expect(daily).toMatch(/Roti\s*3/); expect(daily).toMatch(/Sabzi/i); expect(daily).toMatch(/salad|curd/i); expect(daily).toMatch(/Rice\s*—?\s*Not included/i);
     const full = (await page.locator('#plans .plan', { hasText: 'Complete Ghar Ka Khana' }).first().innerText()).replace(/\s+/g, ' ');
@@ -72,7 +73,7 @@ test.describe('Menu', () => {
   test('every dish card shows its regular price and an Add to Cart control; no "Price on enquiry", strikethrough or discount', async ({ openSite }) => {
     const page = await openSite();
     const items = await page.locator('.item').evaluateAll((els) => els.map((e) => ({ name: e.querySelector('h4').textContent.trim(), price: e.querySelector('.item__price')?.textContent.trim(), add: !!e.querySelector('[data-add]'), struck: !!e.querySelector('s,del,strike') })));
-    expect(items.length).toBe(40);          // 17 + 5 + 6 + 9 rice combos + 3 add-ons (the thali is the signature product card)
+    expect(items.length).toBe(46);          // 17 + 5 + 6 + 9 rice combos + 6 ₹99 Store + 3 add-ons (the thali is the signature product card)
     for (const i of items) {
       expect(i.price, i.name).toBe('₹' + EXPECTED_PRICES[i.name].toLocaleString('en-IN'));
       expect(i.add, i.name).toBe(true); expect(i.struck, i.name).toBe(false);
@@ -82,10 +83,10 @@ test.describe('Menu', () => {
     expect(menuText).not.toMatch(/% ?off|discount|opening offer|CHULHA15/i);
   });
 
-  test('every product (41) can be added to the cart', async ({ openSite }) => {
+  test('every product (47) can be added to the cart', async ({ openSite }) => {
     const page = await openSite();
-    await expect(page.locator('[data-add]')).toHaveCount(41);
-    await expect(page.locator('[data-product]')).toHaveCount(41);
+    await expect(page.locator('[data-add]')).toHaveCount(47);
+    await expect(page.locator('[data-product]')).toHaveCount(47);
   });
 
   test('trial section keeps the price unconfirmed (WhatsApp enquiry only)', async ({ openSite }) => {

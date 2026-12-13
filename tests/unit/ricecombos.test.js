@@ -43,7 +43,7 @@ test('the poster is a banner only: files exist, 1:1, small variant present, hone
   assert.ok(fs.existsSync(path.join(ROOT, 'photos-source/rice-combos-poster-original.png')), 'original artwork preserved');
 });
 test('rendered HTML: nine cards with accessible text prices, chip link, and the existing methi sabzi is untouched', () => {
-  const sect = /id="cat-rice-combos"[\s\S]*?(?=<div class="menu-cat" id="cat-addons")/.exec(html)[0];
+  const sect = /id="cat-rice-combos"[\s\S]*?(?=<div class="menu-cat menu-cat--store" id="cat-store-99")/.exec(html)[0];
   for (const [name, rupees] of COMBOS) {
     assert.ok(sect.includes(`data-name="${name}"`), name);
     assert.match(sect, new RegExp(`data-name="${name}" data-price="${rupees}"`));

@@ -14,7 +14,7 @@ const open = (openSite, o = {}) => openSite(Object.assign({ base: PHOTO_SITE }, 
 
 test.describe('Photography - real site coverage', () => {
   test('P01 every dish maps to a unique, correctly named image (real menu.json)', () => {
-    expect(entries.length).toBe(40);
+    expect(entries.length).toBe(46);
     const paths = entries.map((e) => e.image).concat(menu.signature.image);
     expect(new Set(paths).size).toBe(paths.length);
     for (const e of entries) expect(e.image).toBe(`assets/images/menu/${e.id}.webp`);
@@ -52,13 +52,13 @@ test.describe('Photography - real site coverage', () => {
   });
 });
 
-test.describe('Photography - fixture site (all 40 dishes with photos)', () => {
+test.describe('Photography - fixture site (all 46 dishes with photos)', () => {
   test('P04 all dishes render a loaded image, each its own file (correct mapping, no duplicates)', async ({ openSite }) => {
     const page = await open(openSite);
     await helpers.scrollAll(page);
     const srcs = await page.$$eval('.item__photo img', (a) => a.map((i) => i.getAttribute('src')));
-    expect(srcs.length).toBe(40);
-    expect(new Set(srcs).size).toBe(40);
+    expect(srcs.length).toBe(46);
+    expect(new Set(srcs).size).toBe(46);
     for (const e of entries) expect(srcs).toContain(e.image);
     // every image actually decoded
     const bad = await page.$$eval('.item__photo img', (a) => a.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
@@ -83,7 +83,7 @@ test.describe('Photography - fixture site (all 40 dishes with photos)', () => {
   test('P06 every image has meaningful alt text (add-on cards included)', async ({ openSite }) => {
     const page = await open(openSite);
     const alts = await page.$$eval('.item__photo img', (a) => a.map((i) => i.getAttribute('alt')));
-    expect(alts.length).toBe(40);
+    expect(alts.length).toBe(46);
     for (const a of alts) expect((a || '').trim().length).toBeGreaterThan(2);
   });
 
@@ -93,7 +93,7 @@ test.describe('Photography - fixture site (all 40 dishes with photos)', () => {
       await open(openSite);
       await helpers.scrollAll(page);
       const boxes = await page.$$eval('.item__photo', (a) => a.map((f) => { const r = f.getBoundingClientRect(); return [r.width, r.height]; }));
-      expect(boxes.length).toBe(40);
+      expect(boxes.length).toBe(46);
       for (const [w, h] of boxes) { expect(w).toBeGreaterThan(40); expect(Math.abs(w / h - 4 / 5)).toBeLessThan(0.02); }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
@@ -115,7 +115,7 @@ test.describe('Photography - fixture site (all 40 dishes with photos)', () => {
     await expect(c.locator('.item__photo')).toHaveCount(0);
     await expect(c.locator('h4')).toHaveText(target.name);
     await expect(c.locator('[data-add]')).toBeVisible();
-    await expect(page.locator('.item__photo img')).toHaveCount(39);   // the others are untouched
+    await expect(page.locator('.item__photo img')).toHaveCount(45);   // the others are untouched
   });
 
   test('P10 no layout shift while images load (CLS < 0.1)', async ({ openSite, page }) => {
@@ -137,7 +137,7 @@ test.describe('Photography - fixture site (all 40 dishes with photos)', () => {
     await open(openSite);
     await page.fill('#menuQ', 'paneer');
     const shown = await page.locator('.item:visible').count();
-    expect(shown).toBeGreaterThan(0); expect(shown).toBeLessThan(40);
+    expect(shown).toBeGreaterThan(0); expect(shown).toBeLessThan(46);
     await page.fill('#menuQ', '');
     const href = await page.locator('.item a.no-js-only[href*="wa.me"]').first().getAttribute('href');
     expect(href).toContain('916355538898');

@@ -14,10 +14,10 @@
 |---|---|---|---|
 | Production domain | **Done** | Live HTML canonical/OG = anilmakhija URL; sitemap/robots/JSON-LD match; no CNAME | none |
 | Menu restoration (32 entries) | **Done** | Browser test: 0 of 32 names missing, 0 duplicates; live page reports 29 dishes + 3 add-ons | none |
-| Pricing consistency | **Done** | Only ₹199, ₹229, ₹30, ₹3,700, ₹4,800 in source; Worker catalogue test fails if prices diverge | none |
+| Pricing consistency | **Done** | Only ₹199, ₹229, ₹30, ₹3,770, ₹4,550 in source; Worker catalogue test fails if prices diverge | none |
 | Obsolete offers (CHULHA15, 25%, ₹4,200 etc.) | **Done** | grep across all source: none | none |
 | Cart & checkout | **Done** | Add/qty/remove/persist/validation/double-submit/empty state all pass (₹199/398/229/428) | none |
-| Monthly plans & trial as enquiry | **Done** | Plans ₹3,700/₹4,800; trial price null → "ask on WhatsApp" | owner to confirm trial price |
+| Monthly plans & trial as enquiry | **Done** | Plans ₹3,770/₹4,550; trial price null → "ask on WhatsApp" | owner to confirm trial price |
 | Reviews not fabricated | **Done** | Section only invites feedback | none |
 | Responsive design | **Done** | 320/360/375/390/414/768/1024/1440: 0px overflow, no <44px targets | none |
 | SEO | **Mostly done** | Canonical, OG, Twitter, JSON-LD valid, sitemap, robots OK. Fixed OG/Twitter title tagline. Title 63 chars and description 174 chars may truncate in Google (Low) | optionally shorten |

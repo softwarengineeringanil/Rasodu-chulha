@@ -60,12 +60,12 @@ test.describe('SEO', () => {
     const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
     const text = JSON.stringify(blocks);
     const prices = [...text.matchAll(/"price":"?(\d+)/g)].map((m) => m[1]);
-    const allowed = new Set([...Object.values(EXPECTED_PRICES).map(String), '229', '3700', '4800']);
+    const allowed = new Set([...Object.values(EXPECTED_PRICES).map(String), '229', '3770', '4550']);
     for (const p of prices) expect(allowed.has(p), p).toBe(true);
     const items = [];
     (function walk(o) { if (o && typeof o === 'object') { if (o['@type'] === 'MenuItem') items.push(o); Object.values(o).forEach(walk); } })(blocks);
     const priced = items.filter((i) => i.offers && i.name in EXPECTED_PRICES);   // the two monthly plans carry their own (confirmed) offers
-    expect(priced.length).toBe(41);
+    expect(priced.length).toBe(47);
     for (const i of priced) expect(String(EXPECTED_PRICES[i.name]), i.name).toBe(i.offers.price);
     expect(text).not.toMatch(/"price":"?(7200|8200|4200)\b/);
   });

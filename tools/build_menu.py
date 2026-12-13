@@ -110,7 +110,7 @@ def banner(c):
 
 def category(c):
     n = len(c['items'])
-    out = f'''    <div class="menu-cat" id="{c["anchor"]}">
+    out = f'''    <div class="menu-cat{" menu-cat--" + c["variant"] if c.get("variant") else ""}" id="{c["anchor"]}">
       <div class="menu-cat__head"><h3>{E(c["title"])}</h3><span class="menu-cat__count">{n} items{' &middot; price on enquiry' if any(not payable(i) for i in c['items']) else ''}</span></div>
       <p class="menu-cat__sub">{E(c["sub"])}</p>
 {banner(c)}      <div class="item-grid">
@@ -154,6 +154,24 @@ else:
     assert marker in s
     s = s.replace(marker, '        ' + trial_html + '\n' + marker)
 
+# --- monthly plans: prices come from data/menu.json ("plans") and are written into every place they are shown
+plan_prices = set()
+for pl in data.get('plans', []):
+    assert isinstance(pl['price'], int) and pl['price'] > 0 and pl['price'] % 100 == 0, f"plan {pl['id']}: invalid price {pl['price']!r}"
+    assert pl['priceStatus'] == 'confirmed', pl['id']
+    rup = pl['price'] // 100; txt = f"{rup:,}"; plan_prices.add(txt)
+    nm = re.escape(pl['name'])
+    for pat, rpl, what in [
+        (r'(<h3>' + nm + r'</h3>\s*<p class="plan__price"><b>₹)[\d,]+(</b>)', r'\g<1>' + txt + r'\g<2>', 'plan card'),
+        (nm + r' \(₹[\d,]+/month\)', f"{pl['name']} (₹{txt}/month)", 'FAQ'),
+        (nm + r' at &#8377;[\d,]+', f"{pl['name']} at &#8377;{txt}", 'everyday link')]:
+        s, n = re.subn(pat, rpl, s)
+        assert n == 1, f"plan {pl['name']}: expected exactly one {what} price, found {n}"
+if data.get('plans'):
+    # no other four-digit rupee amount may exist in the page: an old plan price can never survive silently
+    for m_ in re.finditer(r'(?:₹|&#8377;)\s?(\d{1,2},\d{3})\b', s):
+        assert m_.group(1) in plan_prices, f"unexpected price {m_.group(0)} in index.html (not a plan in data/menu.json)"
+
 # --- JSON-LD: restored sections with the confirmed online price as the Offer
 m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', s, re.S)
 ld = json.loads(m.group(2))
@@ -169,6 +187,12 @@ if addon_items:
 # keep Signature first, then restored sections, then monthly plans
 sig = [x for x in secs if x['name'] == 'Rajasthani Signature']
 rest = [x for x in secs if x['name'] != 'Rajasthani Signature']
+for sec in rest:
+    if sec['name'] == 'Monthly Meal Plans':
+        for mi in sec['hasMenuItem']:
+            for pl in data.get('plans', []):
+                if mi['name'] == pl['name'] + ' (per month)':
+                    mi['offers']['price'] = str(pl['price'] // 100)
 ld['hasMenu']['hasMenuSection'] = sig + new + rest
 s = s[:m.start(2)] + '\n' + json.dumps(ld, indent=2, ensure_ascii=False) + '\n' + s[m.end(2):]
 p.write_text(s, encoding='utf-8')

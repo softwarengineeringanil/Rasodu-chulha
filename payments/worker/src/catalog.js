@@ -43,7 +43,13 @@ export const CATALOG = {
   "veg-khichadi": { name: "Veg Khichadi", pricePaise: 19900 },
   "matar-paneer-with-rice": { name: "Matar Paneer with Rice", pricePaise: 23900 },
   "methi-matar-mushroom-rice-combo": { name: "Methi Matar Mushroom Rice Combo", pricePaise: 19900 },
-  "dal-makhani-with-jeera-rice": { name: "Dal Makhani with Jeera Rice", pricePaise: 19900 }
+  "dal-makhani-with-jeera-rice": { name: "Dal Makhani with Jeera Rice", pricePaise: 19900 },
+  "chatpata-kanda-batata-poha": { name: "Chatpata Kanda Batata Poha", pricePaise: 9900 },
+  "veg-rava-appe": { name: "Veg Rava Appe (Veg Rava Bites)", pricePaise: 9900 },
+  "veg-masala-vermicelli": { name: "Veg Masala Vermicelli", pricePaise: 9900 },
+  "gulab-jamun-4-pcs": { name: "Gulab Jamun (4 pcs)", pricePaise: 9900 },
+  "plain-bread-pakoda-4-pcs": { name: "Plain Bread Pakoda (4 pcs)", pricePaise: 9900 },
+  "corn-pakoda": { name: "Corn Pakoda", pricePaise: 9900 }
 };
 export const MAX_QTY_PER_LINE = 20;
 export const MAX_LINES = 60;

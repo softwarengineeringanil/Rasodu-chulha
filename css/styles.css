@@ -781,3 +781,7 @@ button{cursor:pointer}
 
 /* Cards without a photo have room for full 44x44 stepper buttons at every width (photo cards keep the compact stepper). */
 .item:not(.item--photo) .item__buy .qty button{width:44px;min-width:44px}
+
+/* ₹99 Store: a quietly distinct, brand-coloured header (gold rule), same cards as every other category */
+.menu-cat--store .menu-cat__head { border-bottom: 2px solid var(--gold, #D9A441); padding-bottom: 6px; }
+.menu-cat--store .menu-cat__sub { font-style: italic; }

@@ -32,7 +32,7 @@ There are no promotions or discount codes in the code. Do not add any without th
 
 ## Prices to keep consistent
 Dal Baati Royal Thali ₹199 online / ₹229 COD (₹30 COD charge once per order, from `js/config.js`). Double Meal Plans are not published until the owner confirms their prices.
-Daily Roti Meal ₹3,700/month and Complete Ghar Ka Khana ₹4,800/month appear in the Plans section, the WhatsApp enquiry links and the JSON-LD block in `<head>`. Update all three together.
+Daily Roti Meal and Complete Ghar Ka Khana prices live in `data/menu.json` (`plans`); `python3 tools/build_menu.py` writes them into the plan cards, FAQ, the "everyday" link and the JSON-LD block, and fails if any other plan-sized price appears in the page. Edit the JSON only.
 
 ## Add a product
 Copy the `<article class="product" data-product ...>` card into the right menu category and set `data-id` (unique), `data-name`, `data-price` (online price in ₹), image, description and COD text.
