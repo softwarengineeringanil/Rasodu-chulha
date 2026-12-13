@@ -6,10 +6,11 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '../..');
 const menu = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/menu.json'), 'utf8'));
 const entries = [].concat(...menu.categories.map((c) => c.items.concat(c.addons || [])));
+const COMBO_IDS = menu.categories.find((c) => c.id === 'rice-combos').items.map((e) => e.id);
 const KINDS = ['pending', 'authentic', 'illustrative', 'owner-to-confirm'];
 
-test('catalogue has 31 menu entries + the signature thali = 32', () => {
-  assert.equal(entries.length, 31);
+test('catalogue has 40 menu entries (31 original + 9 rice combos) + the signature thali = 41', () => {
+  assert.equal(entries.length, 40);
   assert.equal(menu.signature.id, 'royal-thali');
 });
 test('every entry has an image path of the form assets/images/menu/<id>.webp', () => {
@@ -57,7 +58,8 @@ test('verified supplied-image mapping: shifted files are documented and only Met
   assert.match(csv, /24-extra-onion\.jpg,Extra Onion,methi-thepla,SHIFTED/);
   assert.match(csv, /32-methi-matar-mushroom\.jpg,Methi Matar Mushroom,matar-mushroom-masala,SHIFTED/);
   const missing = entries.filter((e) => !fs.existsSync(path.join(ROOT, e.image))).map((e) => e.id);
-  assert.deepEqual(missing, ['methi-matar-mushroom']);
+  assert.deepEqual(missing.filter((id) => !COMBO_IDS.includes(id)), ['methi-matar-mushroom']);
+  for (const id of COMBO_IDS) assert.ok(missing.includes(id), id + ' has no individual photo and must stay pending (the poster is not cropped into dish photos)');
   assert.equal(menu.signature.photo, 'illustrative');
 });
 test('supplied images are all AI-generated: every present photo is marked illustrative, none authentic', () => {

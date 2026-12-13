@@ -10,7 +10,7 @@ Browser ──POST /api/payments/verify (signature)──▶ Worker ──fetch 
 Razorpay ──POST /api/razorpay/webhook (signed)───▶ Worker                                ⇒ paid (independent)
 ```
 
-All 32 menu products (the thali, dishes and paratha add-ons) have confirmed regular prices and can be paid online; the server prices every order from `payments/worker/src/catalog.js`, which is **generated** from `data/menu.json` by `python3 tools/build_menu.py` (never edit it by hand). Cash on Delivery (₹30 once per order) stays on the WhatsApp flow. Monthly plans, one-day trials and the double meal plan are not payable here: they remain WhatsApp enquiries.
+All 41 menu products (the thali, dishes, Rice Combos and paratha add-ons) have confirmed regular prices and can be paid online; the server prices every order from `payments/worker/src/catalog.js`, which is **generated** from `data/menu.json` by `python3 tools/build_menu.py` (never edit it by hand). Cash on Delivery (₹30 once per order) stays on the WhatsApp flow. Monthly plans, one-day trials and the double meal plan are not payable here: they remain WhatsApp enquiries.
 
 ## 1. Razorpay account (you must do this)
 1. Sign up at <https://razorpay.com> with the business details.

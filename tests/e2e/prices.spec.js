@@ -6,7 +6,7 @@ const { EXPECTED_PRICES, idOf } = require('../fixtures/products.js');
 const rs = (n) => '₹' + n.toLocaleString('en-IN');
 const cardOf = (page, name) => page.locator(`[data-product][data-id="${idOf(name)}"]`);
 
-test.describe('Prices - all 32 products through the UI', () => {
+test.describe('Prices - all 41 products through the UI', () => {
   for (const [name, price] of Object.entries(EXPECTED_PRICES)) {
     test(`${name}: card ${rs(price)}, cart, online ${rs(price)}, COD ${rs(price + 30)}`, async ({ openSite }) => {
       const page = await openSite();
@@ -85,12 +85,12 @@ test.describe('Prices - all 32 products through the UI', () => {
     expect(msg).toContain('Total payable: ₹648');
   });
 
-  test('the entire menu in one cart (32 lines): subtotal and COD total are exact', async ({ openSite }) => {
+  test('the entire menu in one cart (41 lines): subtotal and COD total are exact', async ({ openSite }) => {
     const page = await openSite();
     for (const name of Object.keys(EXPECTED_PRICES)) { await cardOf(page, name).locator('[data-add]').click(); await page.keyboard.press('Escape'); }
     const sum = Object.values(EXPECTED_PRICES).reduce((a, b) => a + b, 0);
     await helpers.openDrawer(page);
-    await expect(page.locator('.cart-item')).toHaveCount(32);
+    await expect(page.locator('.cart-item')).toHaveCount(41);
     await expect(page.locator('#tSub')).toHaveText(rs(sum));
     await page.check('input[value="cod"]');
     await expect(page.locator('#tTotal')).toHaveText(rs(sum + 30));

@@ -489,6 +489,8 @@
   document.addEventListener('error', function (e) {
     var img = e.target;
     if (!img || img.tagName !== 'IMG') return;
+    var poster = img.closest('.combo-poster');
+    if (poster) { poster.remove(); return; }   /* the menu text below stands on its own */
     var frame = img.closest('.item__photo, .addon__photo');
     if (!frame) return;
     var host = frame.closest('.item, .addon');

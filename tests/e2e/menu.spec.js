@@ -11,31 +11,32 @@ test.describe('Menu', () => {
     await expect(page.locator('#menuQ')).toBeVisible();
   });
 
-  test('all five categories are present in the category navigation and as sections', async ({ openSite }) => {
+  test('all six categories are present in the category navigation and as sections', async ({ openSite }) => {
     const page = await openSite();
     const chips = await page.locator('nav.chips a').allInnerTexts();
-    expect(chips.map((s) => s.trim())).toEqual(['Rajasthani Signature', 'Maggi & Indo-Chinese', 'Paratha & Curd', 'Sabzi Specials', 'Add-ons']);
-    for (const id of ['cat-rajasthani', 'cat-maggi', 'cat-paratha', 'cat-sabzi', 'cat-addons']) await expect(page.locator('#' + id)).toHaveCount(1);
+    expect(chips.map((s) => s.trim())).toEqual(['Rajasthani Signature', 'Maggi & Indo-Chinese', 'Paratha & Curd', 'Sabzi Specials', 'Rice Combos', 'Add-ons']);
+    for (const id of ['cat-rajasthani', 'cat-maggi', 'cat-paratha', 'cat-sabzi', 'cat-rice-combos', 'cat-addons']) await expect(page.locator('#' + id)).toHaveCount(1);
   });
 
-  test('all 32 catalogue entries are present exactly once', async ({ openSite }) => {
+  test('all 41 catalogue entries are present exactly once', async ({ openSite }) => {
     const page = await openSite();
-    expect(ALL_NAMES.length).toBe(32);
+    expect(ALL_NAMES.length).toBe(41);
     const texts = await page.locator(NAME_SEL).evaluateAll((els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
     for (const name of ALL_NAMES) {
-      const n = texts.filter((t) => t === name || t.startsWith(name + ' ') || t === name).length;
+      const n = texts.filter((t) => t === name || (t.startsWith(name + ' ') && !ALL_NAMES.includes(t))).length;   // a text that is itself another dish's name never counts for a shorter name
       expect(n, name).toBe(1);
     }
-    expect(texts.length).toBe(32);
+    expect(texts.length).toBe(41);
   });
 
-  test('category sizes: 1 + 17 + 5 + 6 + 3', async ({ openSite }) => {
+  test('category sizes: 1 + 17 + 5 + 6 + 9 + 3', async ({ openSite }) => {
     const page = await openSite();
     const count = (id) => page.locator(inCat(id)).count();
     expect(await count('cat-rajasthani')).toBe(MENU.signature.length);
     expect(await count('cat-maggi')).toBe(17);
     expect(await count('cat-paratha')).toBe(5);
     expect(await count('cat-sabzi')).toBe(6);
+    expect(await count('cat-rice-combos')).toBe(9);
     expect(await count('cat-addons')).toBe(3);
   });
 
@@ -71,7 +72,7 @@ test.describe('Menu', () => {
   test('every dish card shows its regular price and an Add to Cart control; no "Price on enquiry", strikethrough or discount', async ({ openSite }) => {
     const page = await openSite();
     const items = await page.locator('.item').evaluateAll((els) => els.map((e) => ({ name: e.querySelector('h4').textContent.trim(), price: e.querySelector('.item__price')?.textContent.trim(), add: !!e.querySelector('[data-add]'), struck: !!e.querySelector('s,del,strike') })));
-    expect(items.length).toBe(31);          // 17 + 5 + 6 dishes + 3 add-ons (the thali is the signature product card)
+    expect(items.length).toBe(40);          // 17 + 5 + 6 + 9 rice combos + 3 add-ons (the thali is the signature product card)
     for (const i of items) {
       expect(i.price, i.name).toBe('₹' + EXPECTED_PRICES[i.name].toLocaleString('en-IN'));
       expect(i.add, i.name).toBe(true); expect(i.struck, i.name).toBe(false);
@@ -81,10 +82,10 @@ test.describe('Menu', () => {
     expect(menuText).not.toMatch(/% ?off|discount|opening offer|CHULHA15/i);
   });
 
-  test('every product (32) can be added to the cart', async ({ openSite }) => {
+  test('every product (41) can be added to the cart', async ({ openSite }) => {
     const page = await openSite();
-    await expect(page.locator('[data-add]')).toHaveCount(32);
-    await expect(page.locator('[data-product]')).toHaveCount(32);
+    await expect(page.locator('[data-add]')).toHaveCount(41);
+    await expect(page.locator('[data-product]')).toHaveCount(41);
   });
 
   test('trial section keeps the price unconfirmed (WhatsApp enquiry only)', async ({ openSite }) => {

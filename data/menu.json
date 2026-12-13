@@ -459,6 +459,148 @@
           "photo": "pending"
         }
       ]
+    },
+    {
+      "id": "rice-combos",
+      "anchor": "cat-rice-combos",
+      "title": "Rice Combos",
+      "sub": "Delicious, wholesome & homely rice meals.",
+      "banner": {
+        "image": "assets/images/rice-combos-poster.webp",
+        "image_small": "assets/images/rice-combos-poster-600.webp",
+        "width": 1080,
+        "height": 1080,
+        "alt": "Rasodu Chulha Rice Combo menu artwork showing nine rice meals with their prices. The dish names and prices are listed in text below.",
+        "kind": "illustrative"
+      },
+      "items": [
+        {
+          "id": "rajma-chawal",
+          "name": "Rajma Chawal",
+          "desc": "Rajma curry served with rice.",
+          "price": 19900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/rajma-chawal.webp",
+          "alt": "Rajma Chawal",
+          "photo": "pending"
+        },
+        {
+          "id": "jeera-rice-dal-fry",
+          "name": "Jeera Rice Dal Fry",
+          "desc": "Dal fry served with jeera rice.",
+          "price": 19900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/jeera-rice-dal-fry.webp",
+          "alt": "Jeera Rice Dal Fry",
+          "photo": "pending"
+        },
+        {
+          "id": "punjabi-chole-rice",
+          "name": "Punjabi Chole Rice",
+          "desc": "Punjabi-style chole served with rice.",
+          "price": 19900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/punjabi-chole-rice.webp",
+          "alt": "Punjabi Chole Rice",
+          "photo": "pending"
+        },
+        {
+          "id": "pakoda-kadi-rice",
+          "name": "Pakoda Kadi Rice",
+          "desc": "Pakoda kadi served with rice.",
+          "price": 19900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/pakoda-kadi-rice.webp",
+          "alt": "Pakoda Kadi Rice",
+          "photo": "pending"
+        },
+        {
+          "id": "sindhi-kadi-rice",
+          "name": "Sindhi Kadi Rice",
+          "desc": "Sindhi-style kadi served with rice.",
+          "price": 19900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/sindhi-kadi-rice.webp",
+          "alt": "Sindhi Kadi Rice",
+          "photo": "pending"
+        },
+        {
+          "id": "veg-khichadi",
+          "name": "Veg Khichadi",
+          "desc": "Homestyle vegetable khichadi.",
+          "price": 19900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/veg-khichadi.webp",
+          "alt": "Veg Khichadi",
+          "photo": "pending"
+        },
+        {
+          "id": "matar-paneer-with-rice",
+          "name": "Matar Paneer with Rice",
+          "desc": "Matar paneer curry served with rice.",
+          "price": 23900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/matar-paneer-with-rice.webp",
+          "alt": "Matar Paneer with Rice",
+          "photo": "pending"
+        },
+        {
+          "id": "methi-matar-mushroom-rice-combo",
+          "name": "Methi Matar Mushroom Rice Combo",
+          "desc": "Creamy methi, peas & mushroom curry.",
+          "price": 19900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/methi-matar-mushroom-rice-combo.webp",
+          "alt": "Methi Matar Mushroom Rice Combo",
+          "photo": "pending"
+        },
+        {
+          "id": "dal-makhani-with-jeera-rice",
+          "name": "Dal Makhani with Jeera Rice",
+          "desc": "Dal makhani served with jeera rice.",
+          "price": 19900,
+          "category": "rice-combos",
+          "priceStatus": "confirmed",
+          "availability": "order",
+          "order": "cart",
+          "addon": false,
+          "image": "assets/images/menu/dal-makhani-with-jeera-rice.webp",
+          "alt": "Dal Makhani with Jeera Rice",
+          "photo": "pending"
+        }
+      ]
     }
   ],
   "trials": [

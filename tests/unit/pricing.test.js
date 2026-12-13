@@ -70,8 +70,8 @@ test('currency formatting', () => {
 });
 
 /* ---- every catalogue product, against the owner's regular-price list ---- */
-test('all 32 products: online total = regular price x qty, COD = + one flat 30 (qty 1, 2, 3)', () => {
-  assert.equal(Object.keys(EXPECTED_PRICES).length, 32);
+test('all 41 products: online total = regular price x qty, COD = + one flat 30 (qty 1, 2, 3)', () => {
+  assert.equal(Object.keys(EXPECTED_PRICES).length, 41);
   for (const [name, rupees] of Object.entries(EXPECTED_PRICES)) {
     for (const qty of [1, 2, 3]) {
       const on = core.priceOrder([{ id: idOf(name), qty }], 'online', CATALOGUE), cod = core.priceOrder([{ id: idOf(name), qty }], 'cod', CATALOGUE);
@@ -92,7 +92,7 @@ test('a mixed cart of different dishes sums correctly; COD is added once for the
   assert.equal(on.subtotalPaise, sub); assert.equal(on.totalPaise, sub);
   assert.equal(cod.subtotalPaise, sub); assert.equal(cod.totalPaise, sub + 3000); assert.equal(cod.count, 7);
 });
-test('the whole catalogue in one order (32 lines): COD still 30 once', () => {
+test('the whole catalogue in one order (41 lines): COD still 30 once', () => {
   const lines = Object.keys(CATALOGUE).map((id) => ({ id, qty: 1 }));
   const sum = Object.values(EXPECTED_PRICES).reduce((a, b) => a + b, 0) * 100;
   assert.equal(core.priceOrder(lines, 'online', CATALOGUE).totalPaise, sum);

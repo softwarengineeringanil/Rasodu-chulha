@@ -65,7 +65,7 @@ test.describe('SEO', () => {
     const items = [];
     (function walk(o) { if (o && typeof o === 'object') { if (o['@type'] === 'MenuItem') items.push(o); Object.values(o).forEach(walk); } })(blocks);
     const priced = items.filter((i) => i.offers && i.name in EXPECTED_PRICES);   // the two monthly plans carry their own (confirmed) offers
-    expect(priced.length).toBe(32);
+    expect(priced.length).toBe(41);
     for (const i of priced) expect(String(EXPECTED_PRICES[i.name]), i.name).toBe(i.offers.price);
     expect(text).not.toMatch(/"price":"?(7200|8200|4200)\b/);
   });

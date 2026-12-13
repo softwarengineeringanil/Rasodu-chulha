@@ -17,10 +17,10 @@ test('Worker catalogue == fixture catalogue', async () => {
   const { CATALOG: W } = await import('../../payments/worker/src/catalog.js');
   assert.deepEqual(Object.fromEntries(Object.entries(W).map(([k, v]) => [k, { name: v.name, pricePaise: v.pricePaise }])), CATALOGUE);
 });
-test('data/menu.json: all 32 entries present with the owner\'s regular prices, confirmed and cart-orderable', () => {
+test('data/menu.json: all 41 entries present with the owner\'s regular prices, confirmed and cart-orderable', () => {
   const menu = JSON.parse(fs.readFileSync(path.join(root, 'data/menu.json'), 'utf8'));
   const all = [menu.signature].concat(...menu.categories.map((c) => c.items.concat(c.addons || [])));
-  assert.equal(all.length, 32);
+  assert.equal(all.length, 41);
   assert.deepEqual(all.map((x) => x.name).sort(), Object.keys(EXPECTED_PRICES).sort());
   for (const x of all) {
     assert.equal(x.price, EXPECTED_PRICES[x.name] * 100, x.name);
@@ -30,7 +30,7 @@ test('data/menu.json: all 32 entries present with the owner\'s regular prices, c
 });
 test('every rendered menu card shows exactly its catalogue price (no strikethrough, no discount badge)', () => {
   const cards = [...html.matchAll(/<article class="item[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]);
-  assert.equal(cards.length, 31);
+  assert.equal(cards.length, 40);
   for (const c of cards) {
     const name = /data-name="([^"]+)"/.exec(c)[1].replace(/&amp;/g, '&'), shown = /item__price item__price--set">₹([\d,]+)</.exec(c);
     assert.ok(shown, name + ' shows no price');

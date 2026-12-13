@@ -10,7 +10,9 @@ const EXPECTED_PRICES = {
   'Paneer Pakoda': 199, 'Bharwa Bread Pakoda': 189,
   'Amritsari Aloo Paratha': 119, 'Royal Paneer Paratha': 129, 'Masaledar Gobi Paratha': 119, 'Garden Fresh Mix Veg Paratha': 119, 'Methi Thepla': 119,
   'Extra Onion': 10, 'Cheese': 20, 'Garlic Chutney': 30,
-  'Dum Aloo Royal': 199, 'Paneer Lababdar Delight': 219, 'Paneer Do Pyaza': 219, 'Matar Paneer Gharwala': 219, 'Matar Mushroom Masala': 219, 'Methi Matar Mushroom': 199
+  'Dum Aloo Royal': 199, 'Paneer Lababdar Delight': 219, 'Paneer Do Pyaza': 219, 'Matar Paneer Gharwala': 219, 'Matar Mushroom Masala': 219, 'Methi Matar Mushroom': 199,
+  'Rajma Chawal': 199, 'Jeera Rice Dal Fry': 199, 'Punjabi Chole Rice': 199, 'Pakoda Kadi Rice': 199, 'Sindhi Kadi Rice': 199, 'Veg Khichadi': 199,
+  'Matar Paneer with Rice': 239, 'Methi Matar Mushroom Rice Combo': 199, 'Dal Makhani with Jeera Rice': 199
 };
 const slug = (n) => n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ID_OF = { 'Dal Baati Royal Thali': 'royal-thali' };
@@ -32,9 +34,10 @@ const MENU = {
   'Maggi & Indo-Chinese': ['Classic Masala Maggi', 'Veggie Masala Maggi', 'Korean Fire Maggi', 'Desi Chilli Paneer', 'Chilli Mushroom Magic', 'Crispy Soya Chilli', 'Soya Seekh Kebabs', 'Dry Manchurian Bites', 'Manchurian Gravy Delight', 'Gobi Manchurian Crunch', 'Paneer Manchurian', 'Crispy Corn Crunch', 'Classic Veg Fried Rice', 'Schezwan Fire Fried Rice', 'Bharwa Mirchi Pakoda', 'Paneer Pakoda', 'Bharwa Bread Pakoda'],
   'Paratha & Curd': ['Amritsari Aloo Paratha', 'Royal Paneer Paratha', 'Masaledar Gobi Paratha', 'Garden Fresh Mix Veg Paratha', 'Methi Thepla'],
   'Add-ons': ['Extra Onion', 'Cheese', 'Garlic Chutney'],
-  'Sabzi Specials': ['Dum Aloo Royal', 'Paneer Lababdar Delight', 'Paneer Do Pyaza', 'Matar Paneer Gharwala', 'Matar Mushroom Masala', 'Methi Matar Mushroom']
+  'Sabzi Specials': ['Dum Aloo Royal', 'Paneer Lababdar Delight', 'Paneer Do Pyaza', 'Matar Paneer Gharwala', 'Matar Mushroom Masala', 'Methi Matar Mushroom'],
+  'Rice Combos': ['Rajma Chawal', 'Jeera Rice Dal Fry', 'Punjabi Chole Rice', 'Pakoda Kadi Rice', 'Sindhi Kadi Rice', 'Veg Khichadi', 'Matar Paneer with Rice', 'Methi Matar Mushroom Rice Combo', 'Dal Makhani with Jeera Rice']
 };
-const ALL_NAMES = [].concat(...Object.values(MENU));            // 32
+const ALL_NAMES = [].concat(...Object.values(MENU));            // 41
 const OBSOLETE = [/CHULHA15/i, /opening offer/i, /up to 25/i, /25% ?off/i, /₹ ?4,?200\b/, /₹ ?160\b/, /₹ ?180\b/];
 
 module.exports = { EXPECTED_PRICES, idOf, MEAL_PLANS, FORBIDDEN_PROMO_PRICES, CATALOGUE, WITH_UNPRICED, PRICING_TABLE, MENU, ALL_NAMES, OBSOLETE };

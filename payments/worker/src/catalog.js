@@ -34,8 +34,17 @@ export const CATALOG = {
   "paneer-do-pyaza": { name: "Paneer Do Pyaza", pricePaise: 21900 },
   "matar-paneer-gharwala": { name: "Matar Paneer Gharwala", pricePaise: 21900 },
   "matar-mushroom-masala": { name: "Matar Mushroom Masala", pricePaise: 21900 },
-  "methi-matar-mushroom": { name: "Methi Matar Mushroom", pricePaise: 19900 }
+  "methi-matar-mushroom": { name: "Methi Matar Mushroom", pricePaise: 19900 },
+  "rajma-chawal": { name: "Rajma Chawal", pricePaise: 19900 },
+  "jeera-rice-dal-fry": { name: "Jeera Rice Dal Fry", pricePaise: 19900 },
+  "punjabi-chole-rice": { name: "Punjabi Chole Rice", pricePaise: 19900 },
+  "pakoda-kadi-rice": { name: "Pakoda Kadi Rice", pricePaise: 19900 },
+  "sindhi-kadi-rice": { name: "Sindhi Kadi Rice", pricePaise: 19900 },
+  "veg-khichadi": { name: "Veg Khichadi", pricePaise: 19900 },
+  "matar-paneer-with-rice": { name: "Matar Paneer with Rice", pricePaise: 23900 },
+  "methi-matar-mushroom-rice-combo": { name: "Methi Matar Mushroom Rice Combo", pricePaise: 19900 },
+  "dal-makhani-with-jeera-rice": { name: "Dal Makhani with Jeera Rice", pricePaise: 19900 }
 };
 export const MAX_QTY_PER_LINE = 20;
-export const MAX_LINES = 40;
+export const MAX_LINES = 60;
 export const CURRENCY = 'INR';

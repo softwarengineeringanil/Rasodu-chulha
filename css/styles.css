@@ -772,3 +772,12 @@ button{cursor:pointer}
 }
 .item__buy .btn,.item__buy .qty button{min-height:44px;height:44px}
 .item__buy .qty button{min-width:34px}
+
+/* ---- Rice Combos: promotional artwork above the item grid (text below stays the source of truth) ---- */
+.combo-poster { margin: 0 0 18px; max-width: 520px; }
+.combo-poster img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; background: var(--cream, #F6E9D5); box-shadow: 0 6px 18px rgba(73, 48, 33, .14); }
+.combo-poster figcaption { margin-top: 8px; font-size: .8125rem; line-height: 1.4; color: #6b4a38; }
+@media (min-width: 760px) { .combo-poster { margin-bottom: 22px; } }
+
+/* Cards without a photo have room for full 44x44 stepper buttons at every width (photo cards keep the compact stepper). */
+.item:not(.item--photo) .item__buy .qty button{width:44px;min-width:44px}

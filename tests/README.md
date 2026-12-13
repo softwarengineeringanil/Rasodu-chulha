@@ -30,8 +30,10 @@ npm run test:report                  # open the HTML trace viewer data after a f
 | `tests/unit/consistency.test.js` | HTML products == Worker catalogue == fixtures; no old offers/prices; no secrets/UPI ids; canonical URL |
 | `payments/worker/test/worker.test.mjs` | Worker API tests (fake KV + mocked Razorpay) |
 | `tests/e2e/homepage.spec.js` | brand, navigation, CTAs, footer, links, console errors |
-| `tests/e2e/menu.spec.js` | categories, all 32 entries, prices, images, search, FAQ |
-| `tests/e2e/prices.spec.js` | every one of the 32 products through the UI (card price, cart, online/COD totals), mixed/32-line carts, quantity change, removal, refresh, WhatsApp message amounts |
+| `tests/e2e/ricecombos.spec.js` | Rice Combos section: nine dishes and prices, poster, mixed order + WhatsApp message, chip/search, poster-failure fallback, ten widths 320-1440 |
+| `tests/unit/ricecombos.test.js` | Rice Combos data: names, prices, unique ids, pending photos, poster files, rendered cards, no invented claims |
+| `tests/e2e/menu.spec.js` | categories, all 41 entries, prices, images, search, FAQ |
+| `tests/e2e/prices.spec.js` | every one of the 41 products through the UI (card price, cart, online/COD totals), mixed/41-line carts, quantity change, removal, refresh, WhatsApp message amounts |
 | `tests/e2e/cart.spec.js` | cart behaviour, persistence, refresh/back, corrupt storage |
 | `tests/e2e/checkout.spec.js` | validation, payment choice, pricing table, WhatsApp message, duplicate submit |
 | `tests/e2e/payment.spec.js` | the 20 payment cases (API + UI states) |
@@ -40,7 +42,7 @@ npm run test:report                  # open the HTML trace viewer data after a f
 | `tests/e2e/seo.spec.js` | metadata, sitemap/robots, JSON-LD, assets, lazy loading, CLS, budgets |
 | `tests/e2e/analytics.spec.js` | GA4 event names/params, purchase rules, no PII (mocked gtag) |
 | `tests/e2e/fixtures.js` | page wired to the mock service, checkout stub, helpers |
-| `tests/fixtures/*.js` | deterministic products, pricing table, 32-name menu, customers |
+| `tests/fixtures/*.js` | deterministic products, pricing table, 41-name menu, customers |
 | `tests/support/*.mjs` | static server and payments mock server |
 
 ## Changing a price or product

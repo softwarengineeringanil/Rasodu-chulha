@@ -12,7 +12,7 @@ Official URL: **https://softwarengineeringanil.github.io/Rasodu-chulha/**. The s
 3. Verify the live site (checklist below), then tick it off in `docs/TEST_REPORT.md`.
 
 ## Live checklist
-Home loads; 32 prices correct (Classic Masala Maggi ₹80); images load (31 + thali); Add to Cart, quantity, COD ₹30 once (thali x1/2/3 = ₹229/₹428/₹627); WhatsApp message; plans ₹3,700 / ₹4,800; no "Price on enquiry" on dishes; canonical/og:url/sitemap/robots on the official URL; no console errors.
+Home loads; 41 prices correct (incl. the 9 Rice Combos, e.g. Matar Paneer with Rice ₹239) (Classic Masala Maggi ₹80); images load (31 + thali); Add to Cart, quantity, COD ₹30 once (thali x1/2/3 = ₹229/₹428/₹627); WhatsApp message; plans ₹3,700 / ₹4,800; no "Price on enquiry" on dishes; canonical/og:url/sitemap/robots on the official URL; no console errors.
 
 ## Old URL (https://anilmakhija.github.io/Rasodu-chulha/)
 If that repository still exists and you control it, replace its `index.html` with `docs/old-url-redirect/index.html` (meta refresh + JS redirect + canonical to the official URL, `noindex`). Do not delete the old repository without approval. If you do not control it, nothing on this site references it.
