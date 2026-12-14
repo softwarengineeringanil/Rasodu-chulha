@@ -32,7 +32,7 @@ There are no promotions or discount codes in the code. Do not add any without th
 
 ## Prices to keep consistent
 Dal Baati Royal Thali ₹199 online / ₹229 COD (₹30 COD charge once per order, from `js/config.js`). Double Meal Plans are not published until the owner confirms their prices.
-Daily Roti Meal and Complete Ghar Ka Khana prices live in `data/menu.json` (`plans`); `python3 tools/build_menu.py` writes them into the plan cards, FAQ, the "everyday" link and the JSON-LD block, and fails if any other plan-sized price appears in the page. Edit the JSON only.
+Daily Roti Meal and Complete Thali prices live in `data/menu.json` (`plans`); `python3 tools/build_menu.py` writes them into the plan cards, FAQ, the "everyday" link and the JSON-LD block, and fails if any other plan-sized price appears in the page. Edit the JSON only.
 
 ## Add a product
 Copy the `<article class="product" data-product ...>` card into the right menu category and set `data-id` (unique), `data-name`, `data-price` (online price in ₹), image, description and COD text.
@@ -72,7 +72,7 @@ If the address ever changes, update every absolute URL with:
 
 ## Photos still needed
 
-The existing photos show Dal Baati, dal, salad, chutney and the chulha. There is no photograph of roti, rice or sabzi, so the monthly-plan and everyday sections only use photos of items that really are in those plans (dal, salad). To show real roti/sabzi/rice, add photos as `assets/img/daily-roti-meal.webp` and `assets/img/complete-ghar-ka-khana.webp` (720 px wide, WebP) and point the plan images in `index.html` at them.
+The existing photos show Dal Baati, dal, salad, chutney and the chulha. There is no photograph of roti, rice or sabzi, so the monthly-plan and everyday sections only use photos of items that really are in those plans (dal, salad). To show real roti/sabzi/rice, add photos as `assets/img/daily-roti-meal.webp` and `assets/img/complete-thali.webp` (720 px wide, WebP) and point the plan images in `index.html` at them.
 
 ## Editing the menu
 

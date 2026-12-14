@@ -64,6 +64,25 @@ test.describe('₹99 Store', () => {
     await expect(page.locator('#plans [data-add]')).toHaveCount(0);
   });
 
+  test('S03b owner example: Dal Baati Royal Thali x2 + Corn Pakoda = ₹497; COD ₹30 once = ₹527; WhatsApp message agrees', async ({ openSite }) => {
+    const page = await openSite();
+    const thali = page.locator('[data-product][data-id="royal-thali"]');
+    await thali.locator('[data-qty="1"]').click(); await thali.locator('[data-add]').click(); await page.keyboard.press('Escape');
+    await card(page, 'Corn Pakoda').locator('[data-add]').click(); await page.keyboard.press('Escape');
+    await helpers.openDrawer(page);
+    await expect(page.locator('.cart-item', { hasText: 'Dal Baati Royal Thali' }).locator('output')).toHaveText('2');
+    await expect(page.locator('#tSub')).toHaveText('₹497');
+    await page.check('input[value="cod"]');
+    await expect(page.locator('#tCod')).toHaveText('₹30');
+    await expect(page.locator('#tTotal')).toHaveText('₹527');
+    await helpers.fillCustomer(page);
+    await page.locator('#submitBtn').click();
+    await expect.poll(() => page.evaluate(() => window.__opened.length)).toBe(1);
+    const msg = decodeURIComponent(String(await page.evaluate(() => window.__opened[0])).split('text=')[1]);
+    expect(msg).toContain('Dal Baati Royal Thali × 2 — ₹199 each = ₹398'); expect(msg).toContain('Corn Pakoda × 1 — ₹99 each = ₹99');
+    expect(msg).toContain('Subtotal: ₹497'); expect(msg).toContain('COD charge: ₹30'); expect(msg).toContain('Total payable: ₹527');
+  });
+
   test('S04 empty cart cannot be submitted and a double click creates one handoff', async ({ openSite }) => {
     const page = await openSite();
     await helpers.openDrawer(page);
@@ -106,7 +125,7 @@ test.describe('Monthly plans and tracking URL', () => {
     const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join('');
     expect(ld).toMatch(/"price": ?"3770"/); expect(ld).toMatch(/"price": ?"4550"/); expect(ld).not.toMatch(/"price": ?"(3700|4800)"/);
     for (const a of await page.locator('#plans a.btn--wa').all()) expect(await a.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/916355538898\?text=/);
-    await expect(page.locator('#plans .plan', { hasText: 'Complete Ghar Ka Khana' })).toHaveCount(1);
+    await expect(page.locator('#plans .plan', { hasText: 'Complete Thali' })).toHaveCount(1);
   });
 
   test('P02 Instagram link with utm/fbclid: canonical and og:url stay clean, no console errors, ordering works', async ({ openSite, page }) => {

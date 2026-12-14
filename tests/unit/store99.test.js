@@ -42,27 +42,29 @@ test('rendered HTML: six store cards at ₹99, chip link, store styling hook, an
 
 /* ---- monthly plans ---- */
 test('menu.json plans carry the new approved prices', () => {
-  assert.deepEqual(menu.plans.map((p) => [p.name, p.price]), [['Daily Roti Meal', 377000], ['Complete Ghar Ka Khana', 455000]]);
+  assert.deepEqual(menu.plans.map((p) => [p.name, p.price]), [['Daily Roti Meal', 377000], ['Complete Thali', 455000]]);
 });
 test('every place a plan price is shown uses the new price; the old prices are gone from the whole page', () => {
   assert.ok(html.includes('<b>₹3,770</b>') && html.includes('<b>₹4,550</b>'));
-  assert.ok(html.includes('Daily Roti Meal (₹3,770/month)') && html.includes('Complete Ghar Ka Khana (₹4,550/month)'));
-  assert.ok(html.includes('Daily Roti Meal at &#8377;3,770') && html.includes('Complete Ghar Ka Khana at &#8377;4,550'));
+  assert.ok(html.includes('Daily Roti Meal (₹3,770/month)') && html.includes('Complete Thali (₹4,550/month)'));
+  assert.ok(html.includes('Daily Roti Meal at &#8377;3,770') && html.includes('Complete Thali at &#8377;4,550'));
   assert.match(html, /"name": "Daily Roti Meal \(per month\)"[\s\S]*?"price": "3770"/);
-  assert.match(html, /"name": "Complete Ghar Ka Khana \(per month\)"[\s\S]*?"price": "4550"/);
+  assert.match(html, /"name": "Complete Thali \(per month\)"[\s\S]*?"price": "4550"/);
   assert.ok(!/3,?700|4,?800/.test(html), 'old plan price survives in index.html');
   for (const f of ['README.md', 'AUDIT-REPORT.md', 'docs/DEPLOYMENT.md', 'js/app.js', 'js/core.js', 'data/menu.json']) assert.ok(!/₹ ?3,?700|₹ ?4,?800|"price": ?(370000|480000)/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f);
 });
-test('plan inclusions are unchanged and the plan is not duplicated or renamed', () => {
-  assert.equal((html.match(/<h3>Complete Ghar Ka Khana<\/h3>/g) || []).length, 1);
-  assert.ok(!/Complete Thali/.test(html), '"Complete Thali" was not adopted: the existing plan name is kept pending owner confirmation');
-  assert.match(html, /Complete Ghar Ka Khana \(per month\)[\s\S]*?2 roti, rice, dal, sabzi and salad or curd\./);
+test('Complete Thali is the approved name: one plan, old name gone from the plan, inclusions unchanged', () => {
+  assert.equal((html.match(/<h3>Complete Thali<\/h3>/g) || []).length, 1);
+  assert.ok(!/Complete Ghar Ka Khana/.test(html), 'old plan name must not remain');
+  assert.match(html, /Complete Thali \(per month\)[\s\S]*?2 roti, rice, dal, sabzi and salad or curd\./);
   assert.match(html, /Daily Roti Meal \(per month\)[\s\S]*?3 roti, sabzi and salad or curd\./);
+  assert.deepEqual(menu.trials.map((t) => t.name), ['Roti Meal — One Day Trial', 'Complete Thali — One Day Trial']);
+  assert.ok(html.includes('Complete%20Thali') && !html.includes('Ghar%20Ka%20Khana%20%E2%80%94'), 'enquiry links use the new name');
 });
 test('plans are enquiry-only: they are not in the cart catalogue or the payment Worker catalogue', async () => {
   const { CATALOG } = await import('../../payments/worker/src/catalog.js');
-  for (const id of ['daily-roti-meal', 'complete-ghar-ka-khana']) assert.ok(!(id in CATALOG), id);
-  assert.ok(!/data-product[^>]*data-id="(daily-roti-meal|complete-ghar-ka-khana)"/.test(html));
+  for (const id of ['daily-roti-meal', 'complete-thali']) assert.ok(!(id in CATALOG), id);
+  assert.ok(!/data-product[^>]*data-id="(daily-roti-meal|complete-thali)"/.test(html));
 });
 test('the build fails if a plan price in index.html is not from menu.json', () => {
   const { execFileSync } = require('node:child_process');

@@ -98,3 +98,10 @@ test('the whole catalogue in one order (47 lines): COD still 30 once', () => {
   assert.equal(core.priceOrder(lines, 'online', CATALOGUE).totalPaise, sum);
   assert.equal(core.priceOrder(lines, 'cod', CATALOGUE).totalPaise, sum + 3000);
 });
+
+test('owner example: Dal Baati Royal Thali x2 + Corn Pakoda x1 = ₹497, COD adds ₹30 once = ₹527', () => {
+  const lines = [{ id: 'royal-thali', qty: 2 }, { id: 'corn-pakoda', qty: 1 }];
+  const on = core.priceOrder(lines, 'online', CATALOGUE), cod = core.priceOrder(lines, 'cod', CATALOGUE);
+  assert.equal(on.subtotalPaise, 49700); assert.equal(on.totalPaise, 49700);
+  assert.equal(cod.subtotalPaise, 49700); assert.equal(cod.codPaise, 3000); assert.equal(cod.totalPaise, 52700);
+});

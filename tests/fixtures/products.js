@@ -20,7 +20,7 @@ const ID_OF = { 'Dal Baati Royal Thali': 'royal-thali', 'Veg Rava Appe (Veg Rava
 const idOf = (n) => ID_OF[n] || slug(n);
 const CATALOGUE = Object.fromEntries(Object.entries(EXPECTED_PRICES).map(([n, r]) => [idOf(n), { name: n, pricePaise: r * 100 }]));
 const WITH_UNPRICED = Object.assign({}, CATALOGUE, { 'trial-roti-meal': { name: 'Roti Meal — One Day Trial', pricePaise: null } });
-const MEAL_PLANS = { 'Daily Roti Meal': 3770, 'Complete Ghar Ka Khana': 4550 };
+const MEAL_PLANS = { 'Daily Roti Meal': 3770, 'Complete Thali': 4550 };
 const FORBIDDEN_PROMO_PRICES = { 'Classic Masala Maggi': [60], 'Veggie Masala Maggi': [79], 'Korean Fire Maggi': [89] };
 
 /* Mandatory pricing table from the brief: [qty, payment, expected paise] */

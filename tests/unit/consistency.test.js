@@ -43,7 +43,7 @@ test('every rendered menu card shows exactly its catalogue price (no strikethrou
 test('monthly plans keep the confirmed prices; double-meal plan prices are NOT published', () => {
   assert.ok(html.includes('<b>₹3,770</b>') && html.includes('<b>₹4,550</b>'));
   assert.ok(!/(₹|&#8377;|Rs\.?)\s?(4,?200|7,?200|8,?200)\b/.test(html), 'old/unconfirmed plan prices must not be published');
-  assert.equal(MEAL_PLANS['Complete Ghar Ka Khana'], 4550);
+  assert.equal(MEAL_PLANS['Complete Thali'], 4550);
 });
 test('no obsolete offers or historical prices anywhere in the published site files', () => {
   const files = ['index.html', 'privacy.html', 'js/app.js', 'js/core.js', 'js/pay.js', 'js/config.js', 'css/styles.css', 'data/menu.json', 'sitemap.xml'];

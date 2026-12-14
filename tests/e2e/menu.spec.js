@@ -66,7 +66,7 @@ test.describe('Menu', () => {
     expect(t).toContain('₹3,770'); expect(t).toContain('₹4,550'); expect(t).not.toMatch(/3,700|4,800/);
     const daily = (await page.locator('#plans .plan', { hasText: 'Daily Roti Meal' }).first().innerText()).replace(/\s+/g, ' ');
     expect(daily).toMatch(/Roti\s*3/); expect(daily).toMatch(/Sabzi/i); expect(daily).toMatch(/salad|curd/i); expect(daily).toMatch(/Rice\s*—?\s*Not included/i);
-    const full = (await page.locator('#plans .plan', { hasText: 'Complete Ghar Ka Khana' }).first().innerText()).replace(/\s+/g, ' ');
+    const full = (await page.locator('#plans .plan', { hasText: 'Complete Thali' }).first().innerText()).replace(/\s+/g, ' ');
     expect(full).toMatch(/Roti\s*2/); for (const w of [/Rice/i, /Dal/i, /Sabzi/i, /salad|curd/i]) expect(full).toMatch(w);
   });
 

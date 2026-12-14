@@ -702,8 +702,8 @@
       "name": "Roti Meal — One Day Trial"
     },
     {
-      "id": "trial-complete-ghar-ka-khana",
-      "name": "Complete Ghar Ka Khana — One Day Trial"
+      "id": "trial-complete-thali",
+      "name": "Complete Thali — One Day Trial"
     }
   ],
   "signature": {
@@ -728,8 +728,8 @@
       "order": "whatsapp-enquiry"
     },
     {
-      "id": "complete-ghar-ka-khana",
-      "name": "Complete Ghar Ka Khana",
+      "id": "complete-thali",
+      "name": "Complete Thali",
       "price": 455000,
       "priceStatus": "confirmed",
       "unit": "month",
